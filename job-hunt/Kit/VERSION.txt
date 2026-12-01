@@ -1,0 +1,9 @@
+Job Hunt Kit
+Kit version: 1.0.0
+Released: 2026
+
+Seven agents (Job Hunter, Tailoring, Applying, Review and Skills List, Interview Coach, Inbox and Outreach,
+Kit and Setup), the Safety and Writing Rules, templates and tools.
+
+When you release a newer kit, bump this version and list any new settings here, so the Kit and Setup agent
+asks only what's new when it updates an existing project.

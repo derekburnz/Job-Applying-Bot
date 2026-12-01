@@ -1,0 +1,23 @@
+{
+  "name": "Casey Rowan",
+  "contact": [
+    "Riverton",
+    "(555) 555-0147",
+    "casey.rowan@example.com"
+  ],
+  "date": "March 2, 2026",
+  "recipient": [
+    "[Company]",
+    "[City]"
+  ],
+  "greeting": "Dear Hiring Team,",
+  "paragraphs": [
+    "Every week at Harbourline Systems I take a defect from a support ticket to a tested fix in our Python and Django booking application, and that is the work I want to grow in your backend team.",
+    "I trace data problems with SQL queries in PostgreSQL, add a pytest test for each fix and ship it through a GitLab merge request with code review. During my internship at Pinecrest Credit Union I built an internal Flask dashboard and a GitHub Actions workflow that runs its tests on every pull request.",
+    "[One sentence on the company, from a fact checked on its own site.]",
+    "I would welcome the chance to talk about the role."
+  ],
+  "closing": "Sincerely,",
+  "signature": "Casey Rowan",
+  "_about": "make_documents.py letter spec. A FICTIONAL person. The [bracketed] lines are placeholders the checker fails until they are replaced."
+}

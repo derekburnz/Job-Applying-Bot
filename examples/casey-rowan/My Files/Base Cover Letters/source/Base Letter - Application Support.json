@@ -1,0 +1,22 @@
+{
+  "name": "Casey Rowan",
+  "contact": [
+    "Riverton",
+    "(555) 555-0147",
+    "casey.rowan@example.com"
+  ],
+  "date": "March 2, 2026",
+  "recipient": [
+    "[Company]",
+    "[City]"
+  ],
+  "greeting": "Dear Hiring Team,",
+  "paragraphs": [
+    "At Harbourline Systems I resolve about 25 escalated support tickets a month, and I enjoy the moment a vague customer report turns into a clear cause and a tested fix.",
+    "I trace data problems with SQL queries in PostgreSQL, read application logs over SSH and keep our Confluence runbooks current so the next person fixes the same issue faster. Before that I spent two years on the help desk at Northgate Polytechnic.",
+    "[One sentence on the company, from a fact checked on its own site.]",
+    "I would welcome the chance to talk about the role."
+  ],
+  "closing": "Sincerely,",
+  "signature": "Casey Rowan"
+}

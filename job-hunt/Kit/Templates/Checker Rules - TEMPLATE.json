@@ -1,0 +1,29 @@
+{
+  "_about": "Your own rules for check_application.py. Copy this to My Files/Checker Rules.json and fill it in. Patterns are regular expressions, matched without case against the document text. Keys that start with an underscore are notes.",
+
+  "name_heading": "[FULL NAME AS THE RESUME'S FIRST LINE]",
+  "author": "[Full Name for the file details]",
+  "file_prefix": "[Full Name]",
+  "oxford_comma": "ignore",
+  "_oxford_comma_choices": "never (A, B and C), always (A, B, and C) or ignore",
+  "entry_caps": true,
+  "accent_color": "17365D",
+  "max_letter_words": 200,
+
+  "never_mention": [
+    {"pattern": "\\bexample confidential term\\b", "why": "Replace with things you never want in writing (a clearance, a customer name, a reason for leaving)."}
+  ],
+
+  "restricted": [
+    {"tag": "example-tag", "patterns": ["example restricted project"], "why": "Replace with a project allowed only for some employers. Use --allow example-tag for those."}
+  ],
+
+  "check_claims": [
+    {"pattern": "(built|maintained) [^.]{0,40}dashboards?", "level": "NOTE", "why": "Example: check this against the master list's framing before sending."},
+    {"pattern": "\\bgpa\\b", "level": "FIX", "why": "Example: GPA is not recorded in the master list."}
+  ],
+
+  "resume_should_have": [
+    {"pattern": "certifications:", "why": "Example: the education section normally has a certifications line."}
+  ]
+}

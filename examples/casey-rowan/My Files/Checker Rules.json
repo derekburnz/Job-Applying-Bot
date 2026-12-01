@@ -1,0 +1,37 @@
+{
+  "_about": "Casey's own rules for check_application.py. A FICTIONAL example: copy Kit/Templates/Checker Rules - TEMPLATE.json for yours. Patterns are regular expressions, matched without case against the document text.",
+
+  "name_heading": "CASEY ROWAN",
+  "author": "Casey Rowan",
+  "file_prefix": "Casey Rowan",
+  "oxford_comma": "never",
+  "entry_caps": true,
+  "accent_color": "17365D",
+  "max_letter_words": 200,
+
+  "never_mention": [
+    {"pattern": "\\b(gullwing freight|kestrel haulage|tallmast logistics)\\b", "why": "Never name Harbourline's customers or carriers."},
+    {"pattern": "\\bsalary history\\b|\\bprevious salary\\b", "why": "Pay history is a form-only answer, never in writing."}
+  ],
+
+  "restricted": [
+    {"tag": "healthcare", "patterns": ["clinic wait time", "wait times? from anonymized", "research lab"],
+     "why": "The clinic wait time project is for healthcare employers only."}
+  ],
+
+  "check_claims": [
+    {"pattern": "(deploy\\w*|release\\w*) (fixes |code )?to production|administer\\w* (linux )?servers", "level": "FIX",
+     "why": "Production access at Harbourline is read-only. Never claim production deploys or server administration."},
+    {"pattern": "(managed|administered|ran) (a )?kubernetes|kubernetes (cluster )?administration", "level": "FIX",
+     "why": "Kubernetes is one course lab. Use \"familiarity with Kubernetes\" in a skills line only."},
+    {"pattern": "built (the |a )?(web )?(page|frontend)|wrote (the )?frontend", "level": "FIX",
+     "why": "An AI coding assistant wrote the Transit Delay Notifier page. Claim the API, tests and Docker and CI setup only."},
+    {"pattern": "\\bgpa\\b", "level": "FIX", "why": "GPA is not recorded in the master list."},
+    {"pattern": "microservices", "level": "NOTE", "why": "Old resumes overclaimed a microservices migration. Check before reusing."},
+    {"pattern": "\\bterraform\\b|\\breact\\b", "level": "NOTE", "why": "LOW tier: only when the posting requires it, in a skills line."}
+  ],
+
+  "resume_should_have": [
+    {"pattern": "certified cloud practitioner", "why": "The certifications line normally lists AWS Certified Cloud Practitioner."}
+  ]
+}

@@ -1,0 +1,34 @@
+Link: https://jobs.example.com/brightline-transit-labs/BTL-2041
+Job ID: BTL-2041
+Saved: 2026-03-02
+(A FICTIONAL posting for the example. The company and link are made up.)
+
+Junior Backend Developer
+Brightline Transit Labs, Riverton (hybrid, 2 days a week in the office)
+
+About us
+Brightline Transit Labs builds the trip planning and rider alert services used by regional transit agencies. Our small platform team ships every day.
+
+What you'll do
+- Build and maintain REST APIs in Python (Django or FastAPI) for our rider alert service.
+- Write SQL against PostgreSQL and help design new tables with senior developers.
+- Write automated tests with pytest and keep our CI/CD pipelines in GitHub Actions green.
+- Package services with Docker and help the team move them to Kubernetes.
+- Take part in code review and on-call support for production issues during business hours.
+
+What you need
+- A degree or diploma in computer science or a related field, or equivalent experience.
+- 0 to 2 years of professional development experience.
+- Strong Python and SQL.
+- Experience with Git and code review.
+- Experience writing automated tests.
+
+Nice to have
+- AWS or another public cloud.
+- Kubernetes.
+- Go.
+- Observability tools such as Grafana or Prometheus.
+- An interest in public transit.
+
+How to apply
+Please include a cover letter that quotes job ID BTL-2041 and tells us your earliest start date.

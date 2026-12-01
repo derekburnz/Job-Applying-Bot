@@ -1,0 +1,24 @@
+# Your own job search never belongs in this repository.
+# Keep real My Files, trackers, applications and reports in your Claude project, not here.
+/job-hunt/My Files/
+/job-hunt/Applications/
+/job-hunt/Interview Prep/
+/job-hunt/Role Resumes/
+/job-hunt/Reports/
+/job-hunt/Job Tracker.xlsx
+*.lock
+~$*
+Job Tracker (backup).xlsx
+Pending Tracker Updates.jsonl
+
+# privacy_scan deny lists stay private
+deny*.txt
+*private-terms*
+
+# Python and tooling
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.DS_Store

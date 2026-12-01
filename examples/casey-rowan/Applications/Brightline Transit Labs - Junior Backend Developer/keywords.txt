@@ -1,0 +1,15 @@
+# One keyword per line, in the posting's words, only ones Casey honestly has.
+Python
+Django
+FastAPI
+REST APIs
+SQL
+PostgreSQL
+pytest
+automated tests
+GitHub Actions
+CI/CD
+Docker
+Git
+code review
+production

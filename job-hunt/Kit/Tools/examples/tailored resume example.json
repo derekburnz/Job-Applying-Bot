@@ -1,0 +1,162 @@
+{
+  "_about": "resume_tool.py spec (from extract, then edited for one posting). A FICTIONAL person.",
+  "type": "resume",
+  "sections": [
+    {
+      "title": "EXPERIENCE",
+      "items": [
+        {
+          "kind": "entry",
+          "dates": "JUNE 2025 - PRESENT",
+          "title": "JUNIOR APPLICATION SUPPORT DEVELOPER, HARBOURLINE SYSTEMS",
+          "tail": "Riverton"
+        },
+        {
+          "kind": "bullet",
+          "text": "Fix defects in a Python and Django freight booking application and ship each fix through a GitLab merge request with code review."
+        },
+        {
+          "kind": "bullet",
+          "text": "Add automated tests with pytest for each defect fixed, so the same bug fails the build if it comes back."
+        },
+        {
+          "kind": "bullet",
+          "text": "Trace customer data problems with SQL queries in PostgreSQL and write up the cause for the support team."
+        },
+        {
+          "kind": "bullet",
+          "text": "Resolve about 25 escalated production support tickets a month in Jira with the support team and two senior developers."
+        },
+        {
+          "kind": "entry",
+          "dates": "MAY 2024 - AUGUST 2024",
+          "title": "SOFTWARE DEVELOPMENT INTERN, PINECREST CREDIT UNION",
+          "tail": "Riverton"
+        },
+        {
+          "kind": "bullet",
+          "text": "Built an internal Flask dashboard that shows the results of 12 nightly batch jobs for the IT operations team."
+        },
+        {
+          "kind": "bullet",
+          "text": "Wrote pytest unit tests for the dashboard and a GitHub Actions workflow that runs them on every pull request."
+        },
+        {
+          "kind": "bullet",
+          "text": "Automated a weekly branch report with Python and pandas, replacing a manual spreadsheet that took about 3 hours a week."
+        },
+        {
+          "kind": "entry",
+          "dates": "SEPTEMBER 2022 - APRIL 2024",
+          "title": "IT HELP DESK ASSISTANT (PART-TIME), NORTHGATE POLYTECHNIC",
+          "tail": "Riverton"
+        },
+        {
+          "kind": "bullet",
+          "text": "Answered walk-in and ticket requests from students and staff for account resets, Wi-Fi and printing."
+        },
+        {
+          "kind": "bullet",
+          "text": "Reimaged about 40 lab computers each term and kept the lab software list current."
+        }
+      ]
+    },
+    {
+      "title": "PROJECTS",
+      "items": [
+        {
+          "kind": "entry",
+          "dates": "",
+          "title": "TRANSIT DELAY NOTIFIER, PERSONAL PROJECT",
+          "tail": "2025"
+        },
+        {
+          "kind": "bullet",
+          "text": "Created a FastAPI service with REST APIs that polls an open transit data feed and sends a message when a saved route runs late."
+        },
+        {
+          "kind": "bullet",
+          "text": "Packaged it with Docker and set up a GitHub Actions CI/CD pipeline to run the tests and build the container on every push."
+        },
+        {
+          "kind": "entry",
+          "dates": "",
+          "title": "CAMPUS FOOD BANK INVENTORY APP, CAPSTONE PROJECT",
+          "tail": "2025"
+        },
+        {
+          "kind": "bullet",
+          "text": "Built the Django models and REST endpoints for stock levels in a team of 4."
+        },
+        {
+          "kind": "bullet",
+          "text": "Wrote the PostgreSQL migration scripts and the seed data for testing."
+        }
+      ]
+    },
+    {
+      "title": "EDUCATION AND CERTIFICATIONS",
+      "items": [
+        {
+          "kind": "entry",
+          "dates": "SEPTEMBER 2021 - MAY 2025",
+          "title": "BACHELOR OF COMPUTER SCIENCE, NORTHGATE POLYTECHNIC",
+          "tail": "Riverton"
+        },
+        {
+          "kind": "text",
+          "text": "Coursework in data structures and algorithms, databases, operating systems, software engineering, computer networks and cloud computing."
+        },
+        {
+          "kind": "label",
+          "label": "Certifications",
+          "text": "AWS Certified Cloud Practitioner, CompTIA Linux+ (in progress)"
+        }
+      ]
+    },
+    {
+      "title": "TECHNICAL SKILLS",
+      "items": [
+        {
+          "kind": "label",
+          "label": "Languages",
+          "text": "Python, SQL, Bash and JavaScript"
+        },
+        {
+          "kind": "label",
+          "label": "Backend",
+          "text": "Django, FastAPI, Flask, REST APIs and PostgreSQL"
+        },
+        {
+          "kind": "label",
+          "label": "Testing and CI/CD",
+          "text": "pytest, automated tests, GitHub Actions, Git, GitLab and code review"
+        },
+        {
+          "kind": "label",
+          "label": "Tools and platforms",
+          "text": "Docker, Linux command line, Jira and Confluence"
+        }
+      ]
+    },
+    {
+      "title": "VOLUNTEER AND ACTIVITIES",
+      "items": [
+        {
+          "kind": "entry",
+          "dates": "",
+          "title": "VOLUNTEER MENTOR, RIVERTON PUBLIC LIBRARY CODE CLUB",
+          "tail": "2023 - PRESENT"
+        },
+        {
+          "kind": "bullet",
+          "text": "Help teens with beginner Python projects two Saturdays a month."
+        },
+        {
+          "kind": "bullet",
+          "text": "Prepare short exercises for each session with the club lead."
+        }
+      ]
+    }
+  ]
+}

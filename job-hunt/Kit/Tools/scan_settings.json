@@ -1,0 +1,67 @@
+{
+  "_about": "Settings for scan_jobs.py. Employer names match the tables in Kit/Reference/Target Companies.md. An employer whose link there is on a myworkdayjobs, icims, lever, greenhouse, ashby, smartrecruiters, workable, bamboohr, oraclecloud or eightfold host is scanned with no entry here. Add an entry under \"employers\" only to fix a link, set a provider or skip an employer. Keys that start with an underscore are notes and are ignored.",
+
+  "_how_to": [
+    "title_include: words that mark the levels you want. A title needs at least one of them.",
+    "title_exclude: words that rule a title out (too senior, or a role family outside your focus).",
+    "location_include: your city, nearby towns and region names. A job here is always kept.",
+    "location_exclude and location_other: countries and cities you don't want. location_other is for other cities in your own country.",
+    "home_country_words: your country and region names, so 'Remote, <country>' counts as in range.",
+    "simplify.lists: raw listings.json links from community internship repos. Turn it off for non-student searches.",
+    "jobspy: LinkedIn and Indeed public search near your city. No login and nothing in your browser."
+  ],
+
+  "title_include": [
+    "intern", "interns", "internship", "co-op", "coop", "co op", "student", "work term", "placement",
+    "new grad", "new graduate", "graduate", "junior", "jr.", "entry level", "entry-level", "associate", "apprentice"
+  ],
+  "title_exclude": [
+    "senior", "sr.", "principal", "staff", "lead", "manager", "director", "head of", "vp", "architect", "phd", "mba",
+    "human resources", "hr", "talent", "recruit", "recruiter", "recruiting", "sales", "marketing", "finance", "financial",
+    "accounting", "accountant", "audit", "tax", "legal", "communications", "graphic", "content", "events",
+    "mechanical", "electrical", "civil", "chemical", "nursing", "clinical", "teaching", "pharmacy"
+  ],
+  "location_include": ["riverton", "lakeside", "north riverton"],
+  "location_exclude": ["india", "philippines", "mexico", "brazil", "poland", "china", "japan", "australia", "singapore"],
+  "location_other": ["far city one", "far city two"],
+  "home_country_words": ["example country", "example region"],
+
+  "career_ops": {
+    "enabled": true,
+    "version": "1.38.0",
+    "timeout_seconds": 420
+  },
+
+  "employers": {
+    "Harbourline Systems": {"skip": "current employer: ask before applying to its postings"}
+  },
+
+  "_employer_examples": {
+    "An Oracle Recruiting board on its own host": {"careers_url": "https://<pod>.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"},
+    "An iCIMS board": {"careers_url": "https://careers-<company>.icims.com/jobs/search?ss=1"},
+    "A Phenom board": {"careers_url": "https://careers.<company>.com", "provider": "phenom"},
+    "A SuccessFactors board": {"careers_url": "https://careers.<company>.com", "provider": "successfactors", "api": "https://careers.<company>.com"},
+    "A Radancy board": {"careers_url": "https://careers.<company>.com", "provider": "radancy"},
+    "A board that refuses automated reads": {"skip": "its board answers 403; search it by hand"}
+  },
+
+  "simplify": {
+    "enabled": true,
+    "lists": ["https://raw.githubusercontent.com/SimplifyJobs/Summer2027-Internships/dev/.github/scripts/listings.json"],
+    "terms": ["summer 2027"],
+    "keep_unknown_term": true,
+    "max_age_days": 60
+  },
+
+  "jobspy": {
+    "enabled": true,
+    "version": "1.4.1",
+    "sites": ["linkedin", "indeed"],
+    "location": "Riverton",
+    "country_indeed": "USA",
+    "distance_miles": 30,
+    "searches": ["junior developer", "new grad software", "devops intern"],
+    "results_per_search": 60,
+    "max_age_days": 30
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "letter",
+  "date": "March 2, 2026",
+  "recipient": [
+    "Brightline Transit Labs",
+    "Riverton"
+  ],
+  "greeting": "Dear Hiring Team,",
+  "paragraphs": [
+    "Last year I built a small FastAPI service that tells me when my bus is running late, so a team that builds rider alerts for transit agencies is the one I most want to join (job ID BTL-2041).",
+    "At Harbourline Systems I fix defects in a Python and Django application, write SQL against PostgreSQL to trace data problems and add a pytest test for every fix before it goes through code review. As an intern at Pinecrest Credit Union I wrote a GitHub Actions workflow that runs the tests on every pull request.",
+    "Your posting says the team ships every day, and that pace is what I am looking for. I can start two weeks after an offer.",
+    "Thank you for your time and consideration."
+  ],
+  "closing": "Sincerely,",
+  "signature": "Casey Rowan"
+}

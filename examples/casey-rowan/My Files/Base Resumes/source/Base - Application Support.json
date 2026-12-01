@@ -1,0 +1,106 @@
+{
+  "name": "CASEY ROWAN",
+  "author": "Casey Rowan",
+  "contact": [
+    "Riverton",
+    "(555) 555-0147",
+    "casey.rowan@example.com",
+    "linkedin.com/in/casey-rowan-example"
+  ],
+  "links": {
+    "linkedin.com/in/casey-rowan-example": "https://www.linkedin.com/in/casey-rowan-example"
+  },
+  "density": "standard",
+  "sections": [
+    {
+      "title": "Experience",
+      "entries": [
+        {
+          "dates": "JUNE 2025 - PRESENT",
+          "title": "JUNIOR APPLICATION SUPPORT DEVELOPER",
+          "org": "HARBOURLINE SYSTEMS",
+          "location": "Riverton",
+          "bullets": [
+            "Resolve about 25 escalated support tickets a month in Jira with the support team and two senior developers.",
+            "Trace customer data problems with SQL queries in PostgreSQL and write up the cause for the support team.",
+            "Read application logs on Linux servers over SSH to find the cause of failed bookings.",
+            "Write and update Confluence runbook pages for common fixes and release checks."
+          ]
+        },
+        {
+          "dates": "MAY 2024 - AUGUST 2024",
+          "title": "SOFTWARE DEVELOPMENT INTERN",
+          "org": "PINECREST CREDIT UNION",
+          "location": "Riverton",
+          "bullets": [
+            "Automated a weekly branch report with Python and pandas, replacing a manual spreadsheet that took about 3 hours a week.",
+            "Built an internal Flask dashboard that shows the results of 12 nightly batch jobs for the IT operations team."
+          ]
+        },
+        {
+          "dates": "SEPTEMBER 2022 - APRIL 2024",
+          "title": "IT HELP DESK ASSISTANT (PART-TIME)",
+          "org": "NORTHGATE POLYTECHNIC",
+          "location": "Riverton",
+          "bullets": [
+            "Answered walk-in and ticket requests from students and staff for account resets, Wi-Fi and printing.",
+            "Reimaged about 40 lab computers each term and kept the lab software list current."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Education and Certifications",
+      "entries": [
+        {
+          "dates": "SEPTEMBER 2021 - MAY 2025",
+          "title": "BACHELOR OF COMPUTER SCIENCE",
+          "org": "NORTHGATE POLYTECHNIC",
+          "location": "Riverton",
+          "text": "Coursework in data structures and algorithms, databases, operating systems, software engineering, computer networks and cloud computing."
+        }
+      ],
+      "lines": [
+        {
+          "label": "Certifications",
+          "text": "AWS Certified Cloud Practitioner, CompTIA Linux+ (in progress)"
+        }
+      ]
+    },
+    {
+      "title": "Technical Skills",
+      "lines": [
+        {
+          "label": "Support",
+          "text": "Jira, Confluence, troubleshooting production defects and Linux logs over SSH"
+        },
+        {
+          "label": "Data",
+          "text": "SQL and PostgreSQL queries, pandas and Excel"
+        },
+        {
+          "label": "Development",
+          "text": "Python, Django, Git, GitLab and pytest"
+        },
+        {
+          "label": "Desktop",
+          "text": "Windows 11, macOS and Active Directory password resets"
+        }
+      ]
+    },
+    {
+      "title": "Volunteer and Activities",
+      "entries": [
+        {
+          "title": "VOLUNTEER MENTOR",
+          "org": "RIVERTON PUBLIC LIBRARY CODE CLUB",
+          "tail": "2023 - PRESENT",
+          "bullets": [
+            "Help teens with beginner Python projects two Saturdays a month.",
+            "Prepare short exercises for each session with the club lead."
+          ]
+        }
+      ]
+    }
+  ]
+}

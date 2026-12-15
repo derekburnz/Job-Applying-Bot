@@ -1,9 +1,15 @@
 Job Hunt Kit
-Kit version: 1.1.0
+Kit version: 1.2.0
 Released: 2026
 
-Seven agents (Job Hunter, Tailoring, Applying, Review and Skills List, Interview Coach, Inbox and Outreach,
-Kit and Setup), the Safety and Writing Rules, templates and tools.
+Five agents (Job Hunter, Tailoring, Applying, Review and Skills List, Kit and Setup), the Safety and Writing Rules, templates and tools.
+
+What's new in 1.2.0:
+- Five agents: Interview Coach and Inbox and Outreach were removed. Tell the coordinator when an employer
+  gets back to you ("12 wants an interview") and it updates the job's Status.
+- The tracker no longer creates Interviews or Contacts sheets (an older tracker keeps them).
+- Gmail and Google Calendar are no longer used. No new settings.
+- The scan's outside projects are documented with pinned versions, plus an offline test and an opt-in live test.
 
 What's new in 1.1.0:
 - No locations in resume or letter file names (Writing Rules, Tailoring), and check_application.py flags them.

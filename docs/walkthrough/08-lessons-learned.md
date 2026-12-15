@@ -1,4 +1,4 @@
-# 9. Lessons learned
+# 8. Lessons learned
 
 Most rules in the kit exist because something went wrong once. Here's the reasoning behind the ones that aren't obvious.
 
@@ -52,4 +52,4 @@ Most rules in the kit exist because something went wrong once. Here's the reason
 - **Do the cheap work without a model.** The scan reads a thousand postings for free; the model reads only the dozens worth reading.
 - **Cap runs.** Browser work uses a lot of plan usage. "Applications per run" keeps a run inside limits, and a usage warning means finish the current form, save and stop.
 
-Next: [Make it yours and share it safely](10-make-it-yours.md).
+Next: [Make it yours and share it safely](09-make-it-yours.md).

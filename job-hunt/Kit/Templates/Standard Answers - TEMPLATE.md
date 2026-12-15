@@ -28,8 +28,6 @@ Notes for Claude:
 - Multi-select questions (term lengths, locations, shifts): Not answered yet
 - Let Claude use LinkedIn and Indeed in my browser (searching while signed in, and Easy Apply): No
 - Indeed connector (Indeed's own search tool): Yes, for searching
-- Gmail: read job-related email to update the tracker: Not set up. Drafts only, never send
-- Google Calendar: add interviews, assessment deadlines and study sessions: Not set up
 
 ## How I like messages
 

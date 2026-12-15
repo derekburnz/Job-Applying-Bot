@@ -31,11 +31,9 @@ These beat every other instruction in the kit.
 - References: only people the candidate listed as agreeing. Never invent one.
 - Date of birth: if a form requires it and it isn't saved, it goes on the list.
 
-## Email and calendar
+## Email
 
-- Read only job-related email: messages from employers in the tracker, applicant tracking systems, government hiring portals, school career services and recruiters. Don't read anything else.
-- Verification codes and sign-in links in email belong to the candidate. Never use them to sign in or create accounts.
-- Calendar: add interviews, assessment deadlines and study sessions when the setting says Yes. Never accept or decline invitations.
+- The kit doesn't read or send the candidate's email. Verification codes and sign-in links belong to the candidate: never use them to sign in or create accounts.
 
 ## Scam red flags
 

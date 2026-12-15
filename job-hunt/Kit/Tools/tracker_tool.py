@@ -16,11 +16,11 @@ Run from the Job Hunt Kit folder (the one that holds Kit and My Files). Needs op
   add-item     --set "What's Needed=..." --set "Type=Question" --set "Job #=12" ...
                prints the item #. An identical open item reuses its # and adds the job to it
   update-item N --set "Done=Yes"
-  add-row SHEET --set ...                                           Interviews, Portal Accounts or Contacts
+  add-row SHEET --set ...                                           Portal Accounts
   update-row SHEET --match "Company or Site=..." --set ...
   find SHEET [--where "Status=Tailored"] [--not "Done=Yes"]         prints matching rows as JSON
   get-job N
-  set-cell SHEET CELL VALUE                                         for example "How To Use" B14 "2026-10-09 18:10"
+  set-cell SHEET CELL VALUE                                         for example "How To Use" B13 "12"
   count                                                             how many applied, interviews and offers
 """
 import argparse
@@ -42,7 +42,7 @@ APPLIED_STATUSES = {'applied', 'interview', 'offer', 'not selected'}
 STATUSES = ['Found', 'Picked', 'Tailored', 'Applying', 'Applied', 'Waiting on you', 'Interview', 'Offer',
             'Not selected', 'Skipped', 'Closed']
 ITEM_TYPES = ['Question', 'Skill check', 'Log in', 'Create account', 'Verify email', 'Captcha', 'Assessment',
-              'Upload', 'Approval', 'Review and Submit', 'Send email', 'Pick an interview time', 'Low match',
+              'Upload', 'Approval', 'Review and Submit', 'Send email', 'Low match',
               'Finish setup', 'Other']
 
 # name: (columns as (header, width, dropdown or None), rows of help text when the sheet is created)
@@ -63,20 +63,10 @@ SCHEMA = {
         ('Job #', 7, None), ("What's Needed", 44, None), ('Type', 14, ITEM_TYPES), ('Checked', 20, None),
         ('Link', 28, None), ('Deadline', 11, None), ('Your Answer', 28, None),
         ('Saved to Standard Answers', 12, ['Yes', 'No']), ('Done', 7, ['Yes', 'No'])],
-    'Interviews': [
-        ('#', 5, None), ('Job #', 7, None), ('Company', 20, None), ('Job Title', 24, None),
-        ('Stage', 13, ['Phone screen', 'First interview', 'Second interview', 'Panel', 'Final', 'Other']),
-        ('Date and Time', 17, None), ('Format', 10, ['Phone', 'Video', 'In person']), ('Interviewers', 24, None),
-        ('Prep File', 26, None), ('Thank-you', 12, None),
-        ('Outcome', 13, ['Pending', 'Next round', 'Offer', 'Not selected', 'Withdrew']), ('Notes', 34, None)],
     'Portal Accounts': [
         ('Company or Site', 24, None), ('Website', 34, None), ('Login Email', 28, None),
         ('Account Created', 10, ['Yes', 'No', 'Unknown']), ('Created On', 11, None), ('Site Type', 14, None),
         ('Notes', 36, None)],
-    'Contacts': [
-        ('Name', 22, None), ('Company', 20, None), ('How I Know Them', 24, None),
-        ('Channel', 11, ['Email', 'LinkedIn', 'Phone', 'In person']), ('Last Contact', 11, None),
-        ('Next Step', 26, None), ('Notes', 36, None)],
 }
 JOB_COLORS = {'Waiting on you': 'FCE4D6', 'Picked': 'FFF2CC', 'Tailored': 'FFF2CC', 'Applied': 'E2EFDA',
               'Interview': 'DDEBF7', 'Offer': 'C6EFCE'}
@@ -261,8 +251,6 @@ def write_how_to_use(wb):
         old = wb['How To Use']
         for row in old.iter_rows():
             for c in row:
-                if c.value == 'Last inbox check':
-                    keep['inbox'] = old.cell(row=c.row, column=c.column + 1).value
                 if c.value == 'Applied before this tracker':
                     keep['before'] = old.cell(row=c.row, column=c.column + 1).value
         wb.remove(old)
@@ -291,16 +279,13 @@ def write_how_to_use(wb):
         ('Offers', f'=COUNTIF({st_range},"Offer")', body),
         None,
         ('Applied before this tracker', keep.get('before', 0), body),
-        ('Last inbox check', keep.get('inbox', 'Not run yet'), body),
         None,
         ('The sheets', None, head),
         ('Jobs', 'Every job Claude has shown you, one row each, numbered in the # column. Reply to Claude with '
                  'those numbers.', body),
         ('Waiting On You', 'Questions only you can answer and things only you can do, like signing in. Rows stay '
                            'orange until they are done. Reply with the item numbers, like "1 yes, 2 no".', body),
-        ('Interviews', 'Every interview: when, how, who and what happened.', body),
         ('Portal Accounts', 'Job sites where you have an account and the email you used. Never passwords.', body),
-        ('Contacts', 'People who might help: referrals, references and networking.', body),
         None,
         ('What each status means', None, head),
         ('Found', 'Shown to you in a job list.', body),
@@ -309,7 +294,8 @@ def write_how_to_use(wb):
         ('Applying', 'Claude is filling in the application right now.', body),
         ('Applied', 'Submitted. The confirmation is saved in the job\'s folder.', body),
         ('Waiting on you', 'Parked until you answer something or do something only you can do.', body),
-        ('Interview, Offer, Not selected', 'What happened after applying.', body),
+        ('Interview, Offer, Not selected', 'What happened after applying. Tell Claude ("12 wants an interview") '
+                                           'and it updates the row.', body),
         ('Skipped', 'You passed on it.', body),
         ('Closed', 'The posting closed before you applied.', body),
     ]
@@ -325,7 +311,7 @@ def write_how_to_use(wb):
         r += 1
     ws.column_dimensions['A'].width = 30
     ws.column_dimensions['B'].width = 90
-    assert ws['A13'].value == 'Applied before this tracker' and ws['A14'].value == 'Last inbox check'
+    assert ws['A13'].value == 'Applied before this tracker'
 
 
 def create(path):
@@ -360,8 +346,6 @@ def upgrade(path):
                 ws = wb[name]
                 if name == 'Portal Accounts' and 'Account' in headers(ws) and 'Account Created' not in headers(ws):
                     ws.cell(row=1, column=headers(ws)['Account'], value='Account Created')
-                if name == 'Interviews' and 'Role' in headers(ws) and 'Job Title' not in headers(ws):
-                    ws.cell(row=1, column=headers(ws)['Role'], value='Job Title')
                 have = headers(ws)
                 for col, _, _ in cols:
                     if col not in have:

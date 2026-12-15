@@ -36,12 +36,10 @@ The [setup chapter](docs/walkthrough/02-set-up.md) has more detail on each step.
 
 | Stage | Agent | What happens |
 |---|---|---|
-| Search | Job Hunter | Scans employer job boards, internship lists and public LinkedIn and Indeed listings, scores each posting honestly and gives you a numbered list to pick from |
+| Search | Job Hunter | Scans employer job boards, internship lists and public LinkedIn and Indeed listings (using the [open-source projects below](#built-on-open-source-projects)), scores each posting honestly and gives you a numbered list to pick from |
 | Tailor | Tailoring | Builds a resume from your closest base resume with the same formatting, writes a cover letter under 200 words and checks both before anything leaves |
 | Apply | Applying | Fills in each picked application in your real browser, one at a time, with your saved answers, then saves proof of submission |
 | Review | Review and Skills List | Sends one grouped message per run with everything only you can answer; your answers go into your skills list so nothing is asked twice |
-| Interview | Interview Coach | Prep packs, study plans, mock interviews, drills, debriefs and offer comparisons |
-| Inbox | Inbox and Outreach | Sorts job email, updates statuses, adds interviews to your calendar and drafts follow-ups and referral asks |
 | Upkeep | Kit and Setup | Setup, health checks, updates and any changes you ask for |
 
 ## Learn how it works
@@ -55,9 +53,8 @@ The [walkthrough](docs/walkthrough/README.md) explains every part in the order y
 5. [Tailoring](docs/walkthrough/05-tailoring.md): coverage tables, base resumes and the checker
 6. [Applying](docs/walkthrough/06-applying.md): browser automation with guard rails
 7. [The review loop](docs/walkthrough/07-review-loop.md)
-8. [Interviews, inbox and outreach](docs/walkthrough/08-interviews-inbox-outreach.md)
-9. [Lessons learned](docs/walkthrough/09-lessons-learned.md)
-10. [Make it yours and share it safely](docs/walkthrough/10-make-it-yours.md)
+8. [Lessons learned](docs/walkthrough/08-lessons-learned.md)
+9. [Make it yours and share it safely](docs/walkthrough/09-make-it-yours.md)
 
 ## Honesty and safety
 
@@ -77,15 +74,15 @@ The kit is built to make applications stronger without making them less true:
 job-hunt/                       the kit: the folder your Claude project uses as "Job Hunt"
   Kit/
     00 Coordinator.md           read first by every chat: routing, file map, shared-file rules
-    Agents/                     the seven agent files
+    Agents/                     the five agent files
     Rules/                      Safety Rules and Writing Rules
-    Reference/                  Target Companies and Interview Topics (templates with made-up rows)
+    Reference/                  Target Companies (a template with made-up rows)
     Templates/                  Master Skills List, Standard Answers, Job Hunt Context, Checker Rules, Thread Log
     Tools/                      the Python tools and their README
     VERSION.txt                 the kit version and what's new
 examples/casey-rowan/           a complete made-up candidate: My Files, bases and one tailored application
 docs/
-  walkthrough/                  the learning walkthrough, chapters 1 to 10
+  walkthrough/                  the learning walkthrough, chapters 1 to 9
   project-instructions.md       the block to paste into your Claude project
 tests/                          pytest smoke tests for the tools
 ```
@@ -127,9 +124,17 @@ python3 Kit/Tools/check_application.py "$J/Casey Rowan - Resume - Brightline Tra
 
 Details in [job-hunt/Kit/Tools/README.md](job-hunt/Kit/Tools/README.md). Run the tests with `python3 -m pytest -q tests`.
 
-## Acknowledgements
+## Built on open-source projects
 
-The employer feed runs [career-ops](https://github.com/career-ops-hq/career-ops) (MIT) and the board feed runs [JobSpy](https://pypi.org/project/python-jobspy/) (MIT); both are downloaded at scan time into a cache outside the project. The internship feed reads the community lists maintained by [SimplifyJobs](https://github.com/SimplifyJobs).
+The job search doesn't reinvent scraping. Every scan downloads and runs these projects (into a cache outside your files, at the versions pinned in `Kit/Tools/scan_settings.json`):
+
+| Project | What the kit uses it for | Version | License |
+|---|---|---|---|
+| [career-ops](https://github.com/career-ops-hq/career-ops) | Its portal scanner reads each target employer's own job board (Workday, Greenhouse, Lever, Ashby, iCIMS, SmartRecruiters, Workable, BambooHR, Oracle, Eightfold) | 1.38.0 | MIT |
+| [SimplifyJobs internship list](https://github.com/SimplifyJobs/Summer2027-Internships) | The community-maintained internship list, read as data from its listings.json | read live each scan | see the project |
+| [JobSpy](https://github.com/speedyapply/JobSpy) | Public LinkedIn and Indeed listings near your city, with no login and nothing in your browser | 1.4.1 | MIT |
+
+`python3 -m pytest -q tests` checks the internship list format offline, and `JOB_HUNT_LIVE=1 python3 -m pytest -q tests/test_live_scan.py` runs a real scan that installs and calls all three.
 
 ## License
 

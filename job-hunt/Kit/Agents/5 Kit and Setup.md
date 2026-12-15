@@ -54,7 +54,7 @@ Then:
 
 - **Files and code that stay** (Claude Code, Cowork, Codex, Cursor, Gemini CLI, a project with a shared folder): full setup, Steps 1 to 8. When the home folder is a folder on their computer or in a repository, copy Kit/Templates/Project Instructions - TEMPLATE.md into it as AGENTS.md and CLAUDE.md (never overwrite either), so any app opened there later follows the kit. Replace the bracketed parts with their settings in Step 6 and drop the brackets.
 - **Code, but files don't stay between chats** (a project with uploaded files only): full setup, then keep their files the way the Coordinator says under "Where the kit runs": zip the home folder as "Job Hunt (saved <date>).zip" at the end of setup and of every task that changed files, and give it to them with one line ("Add this to the project's files, in place of the older one").
-- **No code or no files:** chat-only mode, below.
+- **No code or no files:** skip Steps 1 to 3 and 5 to 8 and use chat-only mode, below.
 - **No browser:** carry on. Applying prepares each application and the candidate presses Submit (Applying, "No browser"). Tell them once, in one line, in Step 6.
 
 ## Step 1: Files
@@ -85,7 +85,7 @@ Open with one line, unless you already did: "I can set this up with you. It take
 
 **Step 1 of 4: your resume**
 
-1. "Please add your resume here (a Word file is best). Anything else about your work helps too, like a LinkedIn profile export or certificates." If their app can't take files, they can paste the text. If a resume is already in the project's files, skip this question and say you found it.
+1. "Please add your resume here (a Word file is best). Anything else about your work helps too, like a LinkedIn profile export or certificates." If their app can't take files, they can paste the text. If a resume is already in the project's files, skip this question and say you found it. If they reply without one, ask once more in one line ("No rush. Add it or paste it whenever you're ready.") and wait.
 
 Then, silently, fill My Files/Master Skills List.md from their documents: every job with its dates, title, employer and location; standard bullets (what their current resume says, cleaned up); more true bullets (everything else the documents show); tools; numbers they gave; education, certifications and projects; contact details. Anything an old resume claims that you can't back from another document goes under "Check before reusing", not under a job. Draft the skill tiers (HIGH, MEDIUM, LOW) from how often and how recently each skill shows up.
 

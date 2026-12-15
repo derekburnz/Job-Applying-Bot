@@ -90,7 +90,7 @@ Match every item to the master list (with its tier and source) and save the tabl
    - Restricted items (a project the master list limits to some employers) go in only when this employer qualifies.
 3. Build:
    `python3 "Kit/Tools/resume_tool.py" build "My Files/Base Resumes/<base>.docx" "Applications/<Company - Role>/resume.json" "Applications/<Company - Role>/<Full Name> - Resume - <Company>.docx" --pdf --pages 1`
-   Use `--pages 2` for a planned two-page resume. Add the role to the file name only when the candidate applies to two roles at one company. Never add the term length ("8 Months"): the file name becomes the document title.
+   Use `--pages 2` for a planned two-page resume. Add the role to the file name only when the candidate applies to two roles at one company. Never add the term length ("8 Months") or a location ("Toronto", "Quebec"), even to tell two roles at one company apart: the file name becomes the document title. Use a word from the role title or the job ID instead. A company name that contains a place stays whole. The job folder name can keep both.
 
 ## Step 6: Cover letter (when needed)
 
@@ -104,6 +104,7 @@ Needed when the posting or form requires one, when it's optional and the match i
    - Under the word limit in Standard Answers (200 by default), counted from the greeting to the sign-off. Cut whole sentences rather than trimming words.
 2. Build it with the same base letter:
    `python3 "Kit/Tools/resume_tool.py" build "My Files/Base Cover Letters/<base letter>.docx" "Applications/<Company - Role>/letter.json" "Applications/<Company - Role>/<Full Name> - Cover Letter - <Company>.docx" --pdf --pages 1`
+   Same naming rule as the resume: no term length and no location in the file name.
 
 ## Step 7: Check everything
 

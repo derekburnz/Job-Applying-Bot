@@ -103,7 +103,31 @@ DEFAULT_RULES = {
     'restricted': [],            # [{"tag": name, "patterns": [regex], "why": text}]: FIX unless --allow tag
     'check_claims': [],          # [{"pattern": regex, "why": text, "level": "FIX" or "NOTE"}]
     'resume_should_have': [],    # [{"pattern": regex, "why": text}]: NOTE when a resume lacks it
+    'file_name_places': [],      # your own cities and regions, kept out of file names (provinces and states are built in)
 }
+
+# Provinces, territories and states never belong in a resume or letter file name (Writing Rules, section 3).
+BUILT_IN_PLACES = [
+    'alberta', 'british columbia', 'manitoba', 'new brunswick', 'newfoundland', 'labrador', 'nova scotia',
+    'ontario', 'prince edward island', 'quebec', 'québec', 'saskatchewan', 'yukon', 'nunavut',
+    'northwest territories', 'alabama', 'alaska', 'arizona', 'arkansas', 'california', 'colorado', 'connecticut',
+    'delaware', 'florida', 'georgia', 'hawaii', 'idaho', 'illinois', 'indiana', 'iowa', 'kansas', 'kentucky',
+    'louisiana', 'maine', 'maryland', 'massachusetts', 'michigan', 'minnesota', 'mississippi', 'missouri',
+    'montana', 'nebraska', 'nevada', 'new hampshire', 'new jersey', 'new mexico', 'new york', 'north carolina',
+    'north dakota', 'ohio', 'oklahoma', 'oregon', 'pennsylvania', 'rhode island', 'south carolina',
+    'south dakota', 'tennessee', 'texas', 'utah', 'vermont', 'virginia', 'washington', 'west virginia',
+    'wisconsin', 'wyoming',
+]
+
+
+def place_in_name(base, extra):
+    """The first place name found in a file name, or ''."""
+    stem = re.sub(r'\.docx$', '', base)
+    for place in sorted({p.strip().lower() for p in list(extra) + BUILT_IN_PLACES if p and p.strip()},
+                        key=len, reverse=True):
+        if re.search(r'(?<![a-z0-9])' + re.escape(place) + r'(?![a-z0-9])', stem):
+            return place
+    return ''
 
 
 def load_rules(path):
@@ -619,6 +643,11 @@ def main():
         r.note(f'File name should be "{rules["file_prefix"]} - Cover Letter - Company.docx".')
     if prefix and re.search(r'\b\d+(-\d+)?[ -]months?\b', base):
         r.note('Leave the term length ("8 Months") out of the file name. It becomes the document title.')
+    place = '' if base.startswith('base') else place_in_name(base, rules.get('file_name_places') or [])
+    if place:
+        r.note(f'The file name has a place in it ("{place}"). Leave locations out of file names; to tell two roles '
+               'at one company apart, use a word from the role title or the job ID. Ignore this if the place is '
+               'part of the company\'s name.')
     if not own:
         r.ok('Your rules: nothing on the never lists, no restricted items, no flagged claims' +
              (', comma style matches' if style in ('never', 'always') else ''))

@@ -27,7 +27,7 @@ Every agent also follows Kit/Rules/Writing Rules.md and Kit/Rules/Safety Rules.m
 ### Rules for standing threads
 
 1. **No new threads.** Every request goes to its agent's standing thread. The coordinator answers quick questions itself: the application count (`python3 "Kit/Tools/tracker_tool.py" count`), a job's status, where a file is.
-2. **Stay open.** Standing threads are never resolved, so the candidate always finds them in the thread list.
+2. **Stay open, never stuck.** Standing threads are never resolved, so the candidate always finds them in the thread list. A thread also never ends a task on an open question, because a thread waiting on an answer looks stuck: anything only the candidate can answer goes on the Waiting On You list for the end-of-run review, and the thread ends with a result.
 3. **Replacement, the only exception.** If a standing thread stops accepting messages, start one replacement with the exact same title, tell it to read its agent file and the top of its thread log, put the new id in the table above and add "Replaced <old id> on <date>" to the log. Never two live threads with one title.
 4. **State lives in files, not chat.** The tracker, the job folders, Standard Answers and each thread's Reports/Thread Log - <agent>.md carry everything a replacement or a long, summarized thread needs. Each thread adds one dated line to its log at the end of every task, newest first.
 5. **One task at a time per thread.** Different threads can work at once, with two limits: Applying and Kit and Setup never run at the same time (each checks the other before starting), and only one thread drives the candidate's browser at a time.
@@ -50,11 +50,11 @@ The home folder is the folder that holds Kit and My Files (normally "Job Hunt").
 | Applications/Company - Role/ | One folder per picked job: posting.txt (and posting.pdf), resume.json, letter.json, keywords.txt, notes.md, the documents, proof of submission and Interview Prep.md | Job Hunter creates it. Tailoring, Applying and the Interview Coach fill it |
 | Role Resumes/Role/ | Ready-made one-page resumes for a role type (for example a general LinkedIn resume) | Tailoring, on request |
 | Interview Prep/ | STAR Story Bank.md and Study Log.md, shared across interviews | Interview Coach |
-| Reports/ | Job Scan Latest.json and Job Scan Seen.json (scan_jobs.py), Weekly Summaries.md, Pending Tracker Updates.jsonl when a tracker save had to wait, sync zips for other computers and one Thread Log - <agent>.md per agent | Each thread writes its own log |
+| Reports/ | Job Scan Latest.json and Job Scan Seen.json (scan_jobs.py), Weekly Summaries.md, Pending Tracker Updates.jsonl when a tracker save had to wait, one Thread Log - <agent>.md per agent, the current apply run's notes and only the newest sync zip for another computer (delete the older zip when a new one is built). When a run ends, its plan or notes move to Reports/Archive/ | Each thread writes its own log. Applying keeps the zips and run notes tidy |
 
 ## At the start of every task
 
-1. Find the home folder. If a "Job Hunt Kit*.zip" is there and not yet unpacked, unzip it in place.
+1. Find the home folder. If there's no Kit yet and the project has the kit as a zip ("Job Hunt Kit*.zip", or a "Job-Applying-Bot*.zip" downloaded from GitHub), unzip it, take the "job-hunt" folder out, name it "Job Hunt" and use it; ignore the download's docs, examples and tests. When a Kit already exists, a newer zip is an update: only the Kit and Setup agent installs it (its "Updating to a newer kit" section), never by unzipping over My Files.
 2. If My Files is missing, Setup hasn't run. Only the Kit and Setup agent starts it.
 3. If My Files/Setup Status.md doesn't say "Complete", only Kit and Setup continues Setup. Every other agent adds one "Finish setup" item to the Waiting On You list (if it isn't already open) and does the task with the defaults in Standard Answers.
 4. If Job Tracker.xlsx is missing, run `python3 "Kit/Tools/tracker_tool.py" create`.

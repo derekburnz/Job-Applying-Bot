@@ -1,9 +1,17 @@
 Job Hunt Kit
-Kit version: 1.0.0
+Kit version: 1.1.0
 Released: 2026
 
 Seven agents (Job Hunter, Tailoring, Applying, Review and Skills List, Interview Coach, Inbox and Outreach,
 Kit and Setup), the Safety and Writing Rules, templates and tools.
+
+What's new in 1.1.0:
+- No locations in resume or letter file names (Writing Rules, Tailoring), and check_application.py flags them.
+  New optional setting in Checker Rules.json: "file_name_places" (your own cities to keep out of file names).
+- Job Hunter judges borderline titles by their duties, not the title alone.
+- A current role switches to past tense the day after its end date.
+- Standing threads never end a task on an open question (Coordinator rule 2).
+- Reports keeps only the newest sync zip; finished run notes move to Reports/Archive.
 
 When you release a newer kit, bump this version and list any new settings here, so the Kit and Setup agent
 asks only what's new when it updates an existing project.

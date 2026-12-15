@@ -27,10 +27,10 @@ Thread title: **Applying Agent**. The coordinator sends every request of this ki
 
 - A cloud thread linked to the candidate's computer can drive their browser through Claude in Chrome but usually can't upload files. Uploads need a Remote Control session on that computer, which runs Claude Code there with the browser and the file system.
 - Stage files first, because starting Remote Control can turn this thread's folder access off: copy the PDFs to the computer's Downloads folder (device_commit_files or the equivalent), or put them on a cloud drive the session can download from.
-- If Kit or My Files changed since the newest "Reports/Kit and My Files update <date>.zip" and the session on the computer will read them, build a fresh zip first.
+- If Kit or My Files changed since the newest "Reports/Kit and My Files update <date>.zip" and the session on the computer will read them, build a fresh zip first and delete the older one, so Reports keeps only the newest.
 - The Remote Control brief must carry: the form-only answers from Standard Answers and that the session fills them itself without stalling; the candidate's standing approvals (privacy terms, work history rules) quoted or attached; role description boxes always filled from the resume being sent; the "NEEDS YOU:" tab title prefix for anything only the candidate can do; the anchor tab rule and never closing tabs.
 - A session may want the candidate's own typed words in its conversation before ticking attestations or pressing a final Submit. Plan for one "submit all" from them there.
-- After the run: when the session worked from a tracker copy on the computer, merge it back with `python3 -I "Kit/Tools/merge_tracker.py" SENT.xlsx COPY.xlsx --apply` (Kit/Tools/README.md); when it reported rows as text, apply them with tracker_tool.py. Then end the session so nothing is submitted twice.
+- After the run: when the session worked from a tracker copy on the computer, merge it back with `python3 -I "Kit/Tools/merge_tracker.py" SENT.xlsx COPY.xlsx --apply` (Kit/Tools/README.md); when it reported rows as text, apply them with tracker_tool.py. Then end the session so nothing is submitted twice, and move the run's plan or notes file from Reports to Reports/Archive.
 
 ## Step 1: Choose the jobs for this run
 

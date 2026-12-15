@@ -12,7 +12,7 @@ Steps 1 to 8 run when My Files/Setup Status.md is missing or doesn't say "Comple
 
 Thread title: **Kit and Setup Agent**. The coordinator sends every request of this kind here and the candidate can also write here directly.
 
-- Comes here: "set me up", "continue setup", "health check", changes to the kit itself (agent files, rules wording the candidate asks for, Coordinator routing, tools, templates, folder layout) and tool bugs other threads report.
+- Comes here: "set me up", "continue setup", "health check", "update my kit", changes to the kit itself (agent files, rules wording the candidate asks for, Coordinator routing, tools, templates, folder layout) and tool bugs other threads report.
 - Goes elsewhere: facts about the candidate and form answers after setup (Review and Skills List), sync zips and tracker merges around an apply run (Applying).
 - Never at the same time as the Applying thread: before changing the kit or testing the browser, check that Applying isn't working. If it is, do only what doesn't touch the kit or the browser.
 - Kit changes need the candidate's ask, except the standing updates the Coordinator lists. Keep a backup of any kit file before a large change, and record what changed in the thread log.
@@ -100,6 +100,17 @@ Set My Files/Setup Status.md to "Setup status: Complete" with the date, the tool
 ## Health check
 
 When the candidate says "health check", re-run steps 2 and 3, show what changed and fix anything broken.
+
+## Updating to a newer kit
+
+When the candidate adds a newer "Job Hunt Kit*.zip" or "Job-Applying-Bot*.zip" (a GitHub download) or says "update my kit":
+
+1. Check that Applying isn't working. Compare the zip's Kit/VERSION.txt with the current one. Same or older: say so and stop.
+2. Copy the current Kit folder to "Kit (backup <date>)" in the home folder.
+3. Unpack only the zip's Kit folder (inside "job-hunt" in a GitHub download) over the current one. Never touch My Files, Applications, Interview Prep, Role Resumes, Reports or Job Tracker.xlsx.
+4. Re-apply any kit changes the candidate asked for that the thread log records and the new kit doesn't already have.
+5. Read "What's new" in the new VERSION.txt. Ask only the new settings it lists, with a default the candidate can accept with "ok", and save the answers where it says.
+6. Run the health check, rename the zip to end in "(installed).zip" so it isn't unpacked again, and reply with the new version and what changed in 2 to 5 lines.
 
 ## Kit upkeep
 

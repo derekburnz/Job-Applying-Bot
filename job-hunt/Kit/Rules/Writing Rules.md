@@ -42,8 +42,8 @@ Facts come only from My Files/Master Skills List.md, My Files/Job Hunt Context.m
 - Summarize skills, never copy a course outline. List certifications by name and never follow one with the topics it covers. Wrong: "Example Cert - routing, switching, VLANs, ACLs, etc.". Right: "Certifications: Example Cert, Other Cert (in progress)".
 - Name a specific framework, protocol or tool only when the posting asks for it or mentions it, in the posting's words. Fold the rest into a summary term. Every item on the page is one the candidate can be asked about, so a short list they can defend beats a long one.
 - At least two bullets under every job entry. When a one-page resume runs long, cut a weaker entry or tighten wording instead of taking a job below two bullets. Project and volunteer entries get two when the master list backs a second; never invent a bullet to reach two.
-- Present tense for current roles, past tense for everything else.
-- File names: "<Full Name> - Resume - <Company>.docx" and "<Full Name> - Cover Letter - <Company>.docx", plus the PDFs. Add the role only when applying to two roles at one company. Never put the term length ("8 Months") in a file name: resume_tool.py takes the document title from the file name.
+- Present tense for current roles, past tense for everything else. When a current role has a known end date, it switches the day after: past-tense bullets and the end month in its heading.
+- File names: "<Full Name> - Resume - <Company>.docx" and "<Full Name> - Cover Letter - <Company>.docx", plus the PDFs. Add the role only when applying to two roles at one company. Never put the term length ("8 Months") or a location (a city, province, state or region such as "Toronto" or "Quebec") in a file name: resume_tool.py takes the document title from the file name. To tell two roles at one company apart, use a word from the role title or the job ID, never the place. A company name that contains a place stays whole.
 - Standard fonts only (Calibri, as on the default bases, or Arial). Nothing should give away AI use.
 
 ## 4. One page or two

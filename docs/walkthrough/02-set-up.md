@@ -1,13 +1,29 @@
 # 2. Set it up
 
-About 20 minutes, most of it answering questions.
+About 20 minutes, most of it answering short questions one at a time.
+
+## The easy way: paste the link
+
+Paste this repository's link into a chat with your AI app and say **set this up for me**. The AI reads [AGENTS.md](../../AGENTS.md) (Claude reads it through [CLAUDE.md](../../CLAUDE.md)), works out what your app can do and picks one of three paths:
+
+| Your app can | Path | What happens |
+|---|---|---|
+| Work with files and run code (Claude Code, Cowork, Codex, Cursor, Gemini CLI, a project with a shared folder) | Full setup | It downloads the kit into a Job Hunt folder, adds instruction files so the app follows the kit whenever it's opened there, then runs setup |
+| Run code, but keeps files only in a project (the Claude or ChatGPT app) | Set up a project | It walks you through making a project and pasting the instructions, one step per message, or does the download itself when it can |
+| Only chat | Chat-only | A lighter version: it builds your skills list in the chat and writes each resume and cover letter; you submit them |
+
+If its tools don't settle which app you're in, it asks one question: "Which app are you using to talk to me right now?" with four numbered answers. It also checks whether it can drive a browser. Without one, Applying prepares each application (link, files and every answer in order) and you press Submit.
+
+How it talks during setup (Kit and Setup's "How setup talks"): one short question per message, each with a suggested answer you can accept with "ok", no jargon, and all the file, tool and install work done quietly. You see four steps: your resume, your details, what you're looking for, done. About ten questions in all; everything else keeps a sensible default and is asked later only if a form needs it.
+
+The rest of this chapter is the same setup done by hand in a Claude project.
 
 ## What you need
 
-- A paid Claude plan (Pro or Max) with Projects. Long apply runs use a lot of usage, so a higher tier helps.
+- An AI app. Claude (Pro or Max) with Projects is what the kit was built in. Long apply runs use a lot of usage, so a higher tier helps.
 - This repository as a ZIP: click the green **Code** button at the top of the repository page, then **Download ZIP**. No git or coding needed.
 - Your current resume, ideally as a Word file (.docx).
-- Optional but recommended: the Claude in Chrome extension (applying and sites that block the cloud), a computer you can link to the project or run Remote Control on (file uploads), and the Google Drive and Indeed connectors.
+- Optional but recommended: a browser tool such as the Claude in Chrome extension (applying and sites that block the cloud), a computer you can link to the project or run Remote Control on (file uploads), and the Google Drive and Indeed connectors.
 
 ## Step 1: Make the project and add the kit
 
@@ -30,13 +46,14 @@ Open the project's settings and paste the block from [docs/project-instructions.
 
 In a new chat (or the Kit and Setup standing thread), say **set me up**. The Kit and Setup agent (`Kit/Agents/5 Kit and Setup.md`):
 
+0. Works out what the app can do (files, code, browser, separate chats) and records it.
 1. Creates My Files, Applications, Role Resumes and Reports, copies the templates and creates the tracker with `tracker_tool.py create`.
-2. Tests the tools: Python, openpyxl, LibreOffice and the Carlito font for PDFs, Node and git for the employer scan.
+2. Tests the tools quietly: Python, openpyxl, LibreOffice and the Carlito font for PDFs, Node and git for the employer scan.
 3. Checks the browser and connectors.
-4. Reads your documents and drafts your Master Skills List, then asks a few short batches of questions: what's confidential at each job, which claims are stronger than the real work, which skills are actually strong, what you never want written.
+4. Reads your documents and drafts your Master Skills List, then asks about ten short questions, one per message: is the summary of your resume right, are your strongest skills right, is anything worded stronger than the real work, what should never be mentioned, what jobs, what level, where, can you work there, and whether it should submit for you.
 5. Builds your bases (or adopts your own .docx resume as the base) and checks them.
-6. Asks your settings and targets, fills the target employers and the scan settings, and runs a test scan.
-7. Offers to start the standing threads.
+6. Fills the target employers and the scan settings from your answers and runs a test scan.
+7. Starts the standing threads when the app allows it.
 
 Progress is saved after every step in `My Files/Setup Status.md`, so a new chat picks up where the last one stopped ("continue setup").
 

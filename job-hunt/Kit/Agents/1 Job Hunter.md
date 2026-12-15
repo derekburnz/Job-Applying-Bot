@@ -50,7 +50,7 @@ Use several sources. When a job is on a board and on the employer's own site, us
 5. **Public web search** for anything the lists miss.
 6. **LinkedIn and Indeed websites** in the candidate's browser: only if the setting "Let Claude use LinkedIn and Indeed in my browser" is Yes (see Safety Rules).
 
-When a posting blocks the cloud: try a public mirror of the posting, the Indeed connector, then the candidate's browser through Claude in Chrome when this thread is linked to their computer and Applying isn't mid-run. Never ask the candidate to paste a posting. If a site can't be reached at all, say so in the summary instead of guessing.
+When a posting blocks the cloud: try a public mirror of the posting, the Indeed connector, then the candidate's browser through whatever browser tool the app has (Claude in Chrome when this thread is linked to their computer, a computer-use tool or an agent browser) when Applying isn't mid-run. Never ask the candidate to paste a posting. If a site can't be reached at all, say so in the summary instead of guessing.
 
 ## 3. Check each posting
 

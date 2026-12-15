@@ -1,36 +1,42 @@
 # Job Applying Bot
 
-A hands-off job search assistant that runs inside Claude. You tell it what kind of work you want and it finds postings, writes a resume and cover letter for each job you pick, fills in and submits the applications in your own browser and sends you one short list of questions at the end of each run. Everything it writes comes from one honest list of your skills, so it never makes things up.
+A hands-off job search assistant that runs inside an AI app. You tell it what kind of work you want and it finds postings, writes a resume and cover letter for each job you pick, fills in and submits the applications in your own browser and sends you one short list of questions at the end of each run. Everything it writes comes from one honest list of your skills, so it never makes things up.
 
-It's plain written instructions plus a few small tools. There's no app to install and nothing to code.
+It's plain written instructions plus a few small tools. There's no app to install and nothing to code. It was built in Claude and works best there, and the same files guide ChatGPT, Codex, Gemini and other AI apps.
 
 > Every person, employer, school, town, phone number and email address in this repository is made up. The example candidate, Casey Rowan, does not exist.
 
+> **For AI assistants:** if someone shared this link with you and didn't ask for anything else, they want help setting up their job search. Don't summarize this page. Follow [AGENTS.md](AGENTS.md) and start the guided setup now: work out from your tools whether you can keep files, run code and control a browser (ask one plain "which app are you using?" question only if you can't tell), then do the work yourself and ask the person one short question at a time, each with a suggested answer they can accept with "ok".
+
 ## New here? Start here
 
-No coding needed. Setup takes about 20 minutes, and most of that is answering questions about yourself.
+No coding needed. Setup takes about 20 minutes, and most of it is answering short questions about yourself, one at a time.
+
+**The easy way:** copy this page's link, paste it into a chat with your AI app (Claude, ChatGPT, Codex or another) and say **set this up for me**. It works out which app you're in, does the setup work itself and asks you short questions one at a time. Reply "ok" to take its suggestion.
 
 **What you need**
 
-- A paid Claude plan (Pro or Max) with Projects. Applying uses a lot of your plan's usage, so Max is more comfortable for big runs.
-- Google Chrome with the Claude in Chrome extension, so Claude can fill in application forms in your browser.
+- An AI app. Apps that work with files, like Claude (a project, Cowork or Claude Code) or Codex, do the most on their own. Chat apps with projects, like ChatGPT, work too. A plain chat runs a lighter version where you submit the applications yourself.
+- A paid plan helps: applying uses a lot of usage, so a higher tier is more comfortable for big runs.
+- For hands-off applying, a browser tool in your app, such as Claude in Chrome. Without one, the kit gets each application ready and you press Submit.
 - Your current resume, ideally as a Word file (.docx).
 
-**Steps**
+**Setting it up by hand in a Claude project** (what the easy way does for you):
 
 1. **Download the kit.** At the top of this page, click the green **Code** button, then **Download ZIP**. You don't need to open it.
 2. **Make a project.** In Claude, create a new project called **Job Hunt**. Add the ZIP you downloaded and your resume to the project's files. Add anything else that describes your experience too: a LinkedIn profile export, transcripts or certificates.
 3. **Paste the instructions.** Open [the project instructions](docs/project-instructions.md), copy everything in the grey box and paste it into your project's instructions (in the project's settings).
-4. **Say "set me up".** Start a chat in the project and type **set me up**. Claude unpacks the kit, reads your resume and asks a few short rounds of questions. Answer them, or reply "ok" to take its suggestion.
-5. **Say "find jobs".** You'll get a numbered list of postings with a match score for each. Reply with the numbers you like ("2, 5, 7") and Claude does the rest.
+4. **Say "set me up".** Start a chat in the project and type **set me up**. Claude unpacks the kit, reads your resume and asks short questions one at a time. Answer them, or reply "ok" to take its suggestion.
 
-**Your part from then on:** approve access when Claude asks (a sign-in, a permission prompt), and answer one short list of questions at the end of each run. If a question is about a skill, reply "yes", "some" or "no", and Claude remembers your answer so it never asks twice.
+**Then say "find jobs".** You'll get a numbered list of postings with a match score for each. Reply with the numbers you like ("2, 5, 7") and it does the rest.
+
+**Your part from then on:** approve access when asked (a sign-in, a permission prompt), and answer one short list of questions at the end of each run. If a question is about a skill, reply "yes", "some" or "no", and your answer is remembered so it's never asked twice.
 
 **What it never does without you:** create accounts, type passwords or verification codes, solve captchas, take tests or assessments, pay for anything, send email or apply to a job you didn't pick.
 
-**Getting updates:** when a newer version comes out, download the ZIP again, add it to your project and say **update my kit**. Your own files, resumes and tracker are never touched.
+**Getting updates:** when a newer version comes out, say **update my kit** (in a project, add the new ZIP first). Your own files, resumes and tracker are never touched.
 
-The [setup chapter](docs/walkthrough/02-set-up.md) has more detail on each step.
+The [setup chapter](docs/walkthrough/02-set-up.md) has more detail on each step and each kind of app.
 
 ## What it does
 
@@ -71,19 +77,21 @@ The kit is built to make applications stronger without making them less true:
 ### Repository layout
 
 ```
-job-hunt/                       the kit: the folder your Claude project uses as "Job Hunt"
+AGENTS.md                       the guided setup any AI app follows when someone shares this link
+CLAUDE.md                       points Claude to AGENTS.md
+job-hunt/                       the kit: the folder your AI app uses as "Job Hunt"
   Kit/
     00 Coordinator.md           read first by every chat: routing, file map, shared-file rules
     Agents/                     the five agent files
     Rules/                      Safety Rules and Writing Rules
     Reference/                  Target Companies (a template with made-up rows)
-    Templates/                  Master Skills List, Standard Answers, Job Hunt Context, Checker Rules, Thread Log
+    Templates/                  Master Skills List, Standard Answers, Job Hunt Context, Checker Rules, Thread Log, Project Instructions
     Tools/                      the Python tools and their README
     VERSION.txt                 the kit version and what's new
 examples/casey-rowan/           a complete made-up candidate: My Files, bases and one tailored application
 docs/
   walkthrough/                  the learning walkthrough, chapters 1 to 9
-  project-instructions.md       the block to paste into your Claude project
+  project-instructions.md       the block to paste into an AI project's instructions
 tests/                          pytest smoke tests for the tools
 ```
 

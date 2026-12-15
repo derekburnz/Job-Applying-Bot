@@ -199,3 +199,27 @@ def test_repository_has_no_contact_details_outside_the_examples():
     res = subprocess.run([sys.executable, "-I", str(KIT / "Tools" / "privacy_scan.py"), str(REPO)],
                          capture_output=True, text=True)
     assert res.returncode == 0, res.stdout
+
+
+def test_project_instructions_match_the_template():
+    """The block people paste into a project and the AGENTS.md/CLAUDE.md that setup writes stay the same."""
+    template = (KIT / "Templates" / "Project Instructions - TEMPLATE.md").read_text(encoding="utf-8").strip()
+    doc = (REPO / "docs" / "project-instructions.md").read_text(encoding="utf-8")
+    block = doc.split("```\n", 1)[1].split("\n```", 1)[0].strip()
+    assert block == template
+
+
+def test_setup_guides_point_to_real_files():
+    """Every kit file AGENTS.md or the setup agent names in backticks exists, and CLAUDE.md imports AGENTS.md."""
+    import re
+    assert "@AGENTS.md" in (REPO / "CLAUDE.md").read_text(encoding="utf-8")
+    missing = []
+    for guide in (REPO / "AGENTS.md", KIT / "Agents" / "5 Kit and Setup.md", REPO / "README.md"):
+        for name in re.findall(r"`([^`]+\.(?:md|json|py))`", guide.read_text(encoding="utf-8")):
+            # Only paths inside the repository: kit files (named from the home folder or the repo) and docs.
+            if not name.startswith(("Kit/", "Job Hunt/Kit/", "job-hunt/", "docs/", "tests/")):
+                continue
+            path = "job-hunt/" + name.removeprefix("Job Hunt/") if name.startswith(("Kit/", "Job Hunt/")) else name
+            if not (REPO / path).exists():
+                missing.append(f"{guide.name}: {name}")
+    assert not missing, missing

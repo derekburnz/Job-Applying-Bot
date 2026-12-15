@@ -63,8 +63,10 @@ Questions that come up mid-run don't stop the run. They become numbered items on
 | A cloud thread in a Claude project | The folder, Python tools, connectors (Drive, Indeed) | Searching, tailoring, checking, reviewing |
 | A cloud thread linked to your computer | Folder tools on your computer and Claude in Chrome in your browser | Reading postings that block the cloud, filling forms |
 | A Remote Control session on your computer | Claude Code running locally with your browser and files | Applications that need file uploads |
+| Another AI app that works with files (Codex, Cursor, Gemini CLI) | Your Job Hunt folder, the Python tools and any browser tool it has | Everything; without a browser tool you press Submit |
+| A chat app with projects but no lasting files (ChatGPT) | The tools while a chat is open, and a saved zip of your files between chats | Everything; without a browser tool you press Submit |
 
-Many career sites block cloud traffic, and uploads need a real file system, which is why applying moves to your computer while everything else stays in the cloud.
+Many career sites block cloud traffic, and uploads need a real file system, which is why applying moves to your computer while everything else stays in the cloud. The Coordinator's "Where the kit runs" section has the rules for each kind of app.
 
 ## Standing threads
 

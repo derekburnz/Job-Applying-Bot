@@ -1,8 +1,20 @@
 Job Hunt Kit
-Kit version: 1.2.0
+Kit version: 1.3.0
 Released: 2026
 
 Five agents (Job Hunter, Tailoring, Applying, Review and Skills List, Kit and Setup), the Safety and Writing Rules, templates and tools.
+
+What's new in 1.3.0:
+- Setup from just the link: paste the repository link into any AI app (Claude, ChatGPT, Codex, Gemini and
+  others) and it follows AGENTS.md. It works out what the app can do, or asks one "which app?" question.
+- Setup asks one short question per message, each with a suggested answer, about ten in all, and does the
+  file and tool work quietly (Kit and Setup, "How setup talks" and Step 4).
+- Setup records what the app can do on a "Platform:" line in Setup Status, and in a folder-based app writes
+  AGENTS.md and CLAUDE.md into the home folder from the new Templates/Project Instructions - TEMPLATE.md.
+- Apps without lasting files keep a "Job Hunt (saved <date>).zip"; apps without code use chat-only mode.
+- No browser tool: Applying writes Submit.md for each job and the candidate presses Submit (Applying, "No browser").
+- "update my kit" can download the newer kit itself from the "Kit source:" link in Setup Status.
+- No new settings.
 
 What's new in 1.2.0:
 - Five agents: Interview Coach and Inbox and Outreach were removed. Tell the coordinator when an employer

@@ -5,7 +5,7 @@ A learning path through the whole setup, in the order you'd build it. Each chapt
 | # | Chapter | You'll learn |
 |---|---|---|
 | 1 | [How it works](01-how-it-works.md) | The five agents, why state lives in files, the hand-off chain and the hands-off principle |
-| 2 | [Set it up](02-set-up.md) | A Claude project, the folder, project instructions, connectors, the browser extension and the standing threads |
+| 2 | [Set it up](02-set-up.md) | Setup from just the link in any AI app, or by hand in a Claude project: the folder, project instructions, connectors, the browser and the standing threads |
 | 3 | [The Master Skills List](03-master-skills-list.md) | One source of truth with tiers, framing limits and never lists, and how it grows |
 | 4 | [Autonomous searching](04-searching.md) | Target employers, the zero-token scan, triage and honest two-pass scoring |
 | 5 | [Tailoring](05-tailoring.md) | The coverage table, bases, extract, edit, build and the checker |

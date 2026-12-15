@@ -51,7 +51,7 @@ The home folder is the folder that holds Kit and My Files (normally "Job Hunt").
 
 ## At the start of every task
 
-1. Find the home folder. If there's no Kit yet and the project has the kit as a zip ("Job Hunt Kit*.zip", or a "Job-Applying-Bot*.zip" downloaded from GitHub), unzip it, take the "job-hunt" folder out, name it "Job Hunt" and use it; ignore the download's docs, examples and tests. When a Kit already exists, a newer zip is an update: only the Kit and Setup agent installs it (its "Updating to a newer kit" section), never by unzipping over My Files.
+1. Find the home folder. If the project has "Job Hunt (saved <date>).zip" files (an app whose files don't stay between chats), unzip the newest one as the home folder. Otherwise, if there's no Kit yet and the project has the kit as a zip ("Job Hunt Kit*.zip", or a "Job-Applying-Bot*.zip" downloaded from GitHub), unzip it, take the "job-hunt" folder out, name it "Job Hunt" and use it; ignore the download's docs, examples and tests. When a Kit already exists, a newer zip is an update: only the Kit and Setup agent installs it (its "Updating to a newer kit" section), never by unzipping over My Files.
 2. If My Files is missing, Setup hasn't run. Only the Kit and Setup agent starts it.
 3. If My Files/Setup Status.md doesn't say "Complete", only Kit and Setup continues Setup. Every other agent adds one "Finish setup" item to the Waiting On You list (if it isn't already open) and does the task with the defaults in Standard Answers.
 4. If Job Tracker.xlsx is missing, run `python3 "Kit/Tools/tracker_tool.py" create`.
@@ -66,7 +66,7 @@ The home folder is the folder that holds Kit and My Files (normally "Job Hunt").
 | Numbers after a job list ("3, 7, 12") | Job Hunter (picks), which hands them to Tailoring |
 | A posting link or pasted posting | Job Hunter (adds it as Picked, saves it), then Tailoring |
 | "make it two pages", "swap that bullet", any edit to a document | Tailoring |
-| "apply", "apply to my picked jobs", "submit 14" | Applying |
+| "apply", "apply to my picked jobs", "submit 14", "submitted 14" (they pressed Submit themselves) | Applying |
 | "what's blocking?", "what's waiting on me?", answers to blockers ("2 yes, 5 $65,000", "7 some") | Review and Skills List |
 | "add this to my master list", "I finished my certification" | Review and Skills List (Part B) |
 | "set me up", "continue setup", "health check", "update my kit", changes to the kit or tools | Kit and Setup |
@@ -75,11 +75,15 @@ The home folder is the folder that holds Kit and My Files (normally "Job Hunt").
 
 A full hands-off run ("find and apply", "do the whole run") starts in Job Hunter and travels Job Hunter, Tailoring, Applying, Review and Skills List through the hand-offs.
 
-## Where threads run
+## Where the kit runs
 
-- Cloud thread: the home folder, Python tools and the connectors the project has (Google Drive, Indeed). No browser of its own, and many career sites block cloud traffic.
-- Cloud thread linked to the candidate's computer: adds folder tools on that computer and, when the extension is connected, Claude in Chrome in their real browser.
-- A Remote Control session on the candidate's computer: runs there with the browser and file uploads. Applying uses it when a form needs files uploaded.
+The kit is plain files and Python tools, so it runs in any AI app that can read and write the home folder and run Python: Claude (a project, Cowork or Claude Code), Codex, ChatGPT with code, Cursor, Gemini CLI and others. Setup records what the app can do on the "Platform:" line of My Files/Setup Status.md.
+
+- **Chats:** when the app keeps several chats in one project, each agent gets a standing chat (the table above). In an app with one chat, that chat plays every agent in turn: read the agent file when its step comes and follow the hand-offs as next steps instead of messages.
+- **Files that don't stay between chats** (a project with uploaded files only): at the start, unzip the newest "Job Hunt (saved <date>).zip" as the home folder (step 1 below). At the end of any task that changed files, zip the home folder as "Job Hunt (saved <date>).zip" and give it to the candidate with one line: "Add this to the project's files, in place of the older one."
+- **Browser:** any browser tool the app has (Claude in Chrome, a computer-use tool, an agent browser). One that runs in the candidate's own browser works best, because many career sites block cloud traffic. With no browser tool, Applying prepares each application and the candidate presses Submit (Applying, "No browser").
+- **Claude projects:** a cloud thread has the folder, the tools and the connectors (a cloud drive, Indeed) but no browser of its own. A cloud thread linked to the candidate's computer adds folder tools there and Claude in Chrome. A Remote Control session on that computer runs with the browser and file uploads; Applying uses it when a form needs files uploaded.
+- **No code at all:** the lighter chat-only mode in Kit/Agents/5 Kit and Setup.md.
 - When the candidate starts a run and leaves, never stop and wait. Anything needed from them goes on the Waiting On You list and the thread carries on.
 
 ## Keeping the shared files right

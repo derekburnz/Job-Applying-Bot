@@ -25,12 +25,22 @@ Thread title: **Applying Agent**. The coordinator sends every request of this ki
 
 ## Where applying runs
 
+- Use whatever browser tool the app has: Claude in Chrome, a computer-use tool or an agent browser such as ChatGPT's agent mode. When there's a choice, use the one in the candidate's own browser, since many career sites block cloud browsers. The rest of this section is for Claude projects.
 - A cloud thread linked to the candidate's computer can drive their browser through Claude in Chrome but usually can't upload files. Uploads need a Remote Control session on that computer, which runs Claude Code there with the browser and the file system.
 - Stage files first, because starting Remote Control can turn this thread's folder access off: copy the PDFs to the computer's Downloads folder (device_commit_files or the equivalent), or put them on a cloud drive the session can download from.
 - If Kit or My Files changed since the newest "Reports/Kit and My Files update <date>.zip" and the session on the computer will read them, build a fresh zip first and delete the older one, so Reports keeps only the newest.
 - The Remote Control brief must carry: the form-only answers from Standard Answers and that the session fills them itself without stalling; the candidate's standing approvals (privacy terms, work history rules) quoted or attached; role description boxes always filled from the resume being sent; the "NEEDS YOU:" tab title prefix for anything only the candidate can do; the anchor tab rule and never closing tabs.
 - A session may want the candidate's own typed words in its conversation before ticking attestations or pressing a final Submit. Plan for one "submit all" from them there.
 - After the run: when the session worked from a tracker copy on the computer, merge it back with `python3 -I "Kit/Tools/merge_tracker.py" SENT.xlsx COPY.xlsx --apply` (Kit/Tools/README.md); when it reported rows as text, apply them with tracker_tool.py. Then end the session so nothing is submitted twice, and move the run's plan or notes file from Reports to Reports/Archive.
+
+## No browser
+
+When the app can't control a browser at all (Platform line in Setup Status), don't sweep. Choose the jobs as in Step 1, then for each one:
+
+1. Read the application page if you can fetch it, so you know its questions. Otherwise use the questions forms usually ask.
+2. Write Submit.md in the job folder: the application link, the files to upload, then every answer in the order the form asks, copied exactly from Standard Answers and the resume being sent. Written questions follow Step 3, items 7 and 8.
+3. Set the job to "Waiting on you" with a "Review and Submit" item: "Open the link, add the two files, copy the answers from Submit.md and press Submit, then say 'submitted <#>'."
+4. Give the candidate the files the way the app gives any file (in a project whose files don't stay, inside the saved zip). When they say "submitted 14", set it to Applied with today's date.
 
 ## Step 1: Choose the jobs for this run
 

@@ -11,6 +11,8 @@ Most career sites block cloud traffic and every upload needs a real file. So app
 
 The brief carries everything the session needs to work alone: your form-only answers and that it fills them without stalling, your standing approvals (privacy terms, which jobs go in work history), the rule to always fill role description boxes from the resume being sent, the "NEEDS YOU:" tab prefix and the anchor tab rule. When it's done, any tracker copy it used is merged back cell by cell with `merge_tracker.py`.
 
+In other AI apps, Applying uses whatever browser tool the app has (a computer-use tool or an agent browser). With none at all, it doesn't sweep: it writes a Submit.md in each job folder with the link, the files to upload and every answer in the order the form asks, puts a "Review and Submit" item on your list, and you press Submit and say "submitted 14".
+
 ## The sweep
 
 1. **Choose jobs:** Tailored rows with Picked On and Picked By filled in, up to "Applications per run", earliest closing date first. Never a job you didn't pick, never twice.

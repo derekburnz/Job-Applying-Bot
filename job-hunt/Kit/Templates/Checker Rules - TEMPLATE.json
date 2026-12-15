@@ -9,6 +9,8 @@
   "entry_caps": true,
   "accent_color": "17365D",
   "max_letter_words": 200,
+  "file_name_places": ["[your city]", "[nearby towns you apply in]"],
+  "_file_name_places": "Places to keep out of resume and letter file names. Provinces and states are already built in.",
 
   "never_mention": [
     {"pattern": "\\bexample confidential term\\b", "why": "Replace with things you never want in writing (a clearance, a customer name, a reason for leaving)."}

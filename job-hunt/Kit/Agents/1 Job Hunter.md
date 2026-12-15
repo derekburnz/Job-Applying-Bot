@@ -29,12 +29,13 @@ Thread title: **Job Hunter Agent**. The coordinator sends every request of this 
 - Use the "Job search targets" section of Standard Answers (role families, levels, locations, commute, work mode, pay floor and roles to skip). If the message changes something ("only remote this time"), use it for this search only. If it sounds permanent, ask whether to save it.
 - If no targets are saved yet, search the role families the master list's summary lines point to, at the levels the context file gives, and say you did.
 - Skip roles that ask for clearly more years than the candidate has (Standard Answers sets the limit).
+- Judge a role by its duties, not its title. A business-side title (business analyst, operations or data analyst) fits a technical candidate when the real work is mostly building software, scripts, automation, AI tools or test tooling, and a technical-sounding title can be support work in practice. When a title is borderline, read the duties before skipping it, and save the candidate's call on such roles to the "roles to skip" line in Standard Answers.
 
 ## 2. Where to look
 
 **Start with the scan.** From the home folder, run `python3 "Kit/Tools/scan_jobs.py"` (about 2 minutes, no AI tokens; see Kit/Tools/README.md). It reads the target employers' own job boards, an optional community internship list and LinkedIn and Indeed public listings, keeps the levels, role focus and locations in Kit/Tools/scan_settings.json, drops jobs already in the tracker or shown in an earlier scan and prints a numbered list with links. Work from that list:
 
-- Triage by title first. Open only postings that could fit, then check and score them (steps 3 and 4).
+- Triage by title first. Open only postings that could fit, including borderline titles whose duties might fit (step 1), then check and score them (steps 3 and 4).
 - A job the scan found on an employer's board is live, so check its closing date rather than its age. For LinkedIn and Indeed results, use the employer's own posting when there is one.
 - Search by hand only the employers on the scan's "Not scanned" line, any "Board error" employers and the sources below that the scan doesn't cover.
 - Run the scan in a cloud thread. On the candidate's own computer it would download career-ops and JobSpy into ~/.cache/job-hunt, so ask first there. FIX lines mean a feed was skipped (no Node 22.13 or git, or an install failed): search that feed's sources by hand.
@@ -61,7 +62,7 @@ Keep a job only if all of these hold:
 - Eligibility, marked Yes, Check or No:
   - Required education, certifications, years and skills against the master list.
   - Work eligibility, languages and any screening the candidate hasn't answered yet: Check until the answer is saved.
-  - Anything on the candidate's "never mention" list that the posting requires (a clearance, a licence): Check. Never write about it; the candidate decides on the form.
+  - Anything on the candidate's "never mention" list that the posting requires (a clearance, a licence): Check. Never write about it. If Standard Answers holds a form-only answer for it, Applying fills the form's own field with that answer; only questions beyond that answer go to the candidate.
   - The candidate's current employer: Check, with "current employer, ask first".
 - Not a scam (red flags in Safety Rules).
 - Not a duplicate: same company and title, same job ID or same link already in the tracker. If a posting was reposted, show it and say so.

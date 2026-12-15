@@ -4,14 +4,15 @@ About 20 minutes, most of it answering questions.
 
 ## What you need
 
-- A Claude plan with Projects. Long apply runs use a lot of usage, so a higher tier helps.
-- A copy of this repository's `job-hunt` folder.
+- A paid Claude plan (Pro or Max) with Projects. Long apply runs use a lot of usage, so a higher tier helps.
+- This repository as a ZIP: click the green **Code** button at the top of the repository page, then **Download ZIP**. No git or coding needed.
+- Your current resume, ideally as a Word file (.docx).
 - Optional but recommended: the Claude in Chrome extension (applying and sites that block the cloud), a computer you can link to the project or run Remote Control on (file uploads), and the Gmail, Google Calendar, Google Drive and Indeed connectors.
 
-## Step 1: Make the project and add the folder
+## Step 1: Make the project and add the kit
 
 1. Create a Claude project named "Job Hunt".
-2. Zip this repository's `job-hunt` folder, rename the zip "Job Hunt Kit.zip" and add it to the project's files. (Or, if your project has a shared folder, copy the folder in as "Job Hunt".)
+2. Add the ZIP you downloaded to the project's files, as it is. You don't need to unzip or rename anything: on the first chat, Claude unpacks it, takes out the `job-hunt` folder and names it "Job Hunt". (If your project has a shared folder and you're comfortable with files, you can instead copy the `job-hunt` folder in yourself as "Job Hunt".)
 3. Add your own documents too: your current resume (.docx if you have it), a LinkedIn profile export, transcripts or certificates. Setup reads them so you don't have to retype anything.
 
 ## Step 2: Paste the project instructions
@@ -40,13 +41,17 @@ In a new chat (or the Kit and Setup standing thread), say **set me up**. The Kit
 
 Progress is saved after every step in `My Files/Setup Status.md`, so a new chat picks up where the last one stopped ("continue setup").
 
+## Updating later
+
+When a newer version comes out, download the ZIP again, add it to the project and say **update my kit**. The Kit and Setup agent backs up your current Kit, swaps in the new one, keeps any changes you'd asked for, asks only about new settings listed in `Kit/VERSION.txt` and runs a health check. My Files, your applications, reports and the tracker are never touched.
+
 ## Step 5: Standing threads (optional, recommended)
 
 If you want one thread per agent, ask for them at the end of setup. Each gets the exact title from the Coordinator's table (Job Hunter Agent, Tailoring Agent, Applying Agent, Review and Skills List Agent, Interview Coach Agent, Inbox and Outreach Agent, Kit and Setup Agent), and the Coordinator fills in their ids. From then on, nothing makes new threads: every request goes to its standing thread, and a thread that stops accepting messages gets one replacement with the same title.
 
 ## Try it without a project
 
-You can run every tool locally against the example person first:
+If you're comfortable with a terminal, you can run every tool locally against the example person first:
 
 ```
 cp -r job-hunt /tmp/try && cp -r examples/casey-rowan/* /tmp/try/ && cd /tmp/try

@@ -8,6 +8,7 @@
   "entry_caps": true,
   "accent_color": "17365D",
   "max_letter_words": 200,
+  "file_name_places": ["Riverton"],
 
   "never_mention": [
     {"pattern": "\\b(gullwing freight|kestrel haulage|tallmast logistics)\\b", "why": "Never name Harbourline's customers or carriers."},

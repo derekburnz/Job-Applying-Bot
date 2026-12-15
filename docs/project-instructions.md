@@ -5,7 +5,7 @@ Paste the block below into your Claude project's instructions (project settings)
 ```
 This project runs my job search with seven agents. The home folder is "Job Hunt", which holds "Kit" and "My Files". At the start of every task, read "Kit/00 Coordinator.md" and follow it. It routes each request to the right agent in Kit/Agents and lists the files to read first.
 
-If the home folder is missing and the project only has a "Job Hunt Kit.zip", unzip it in place first.
+If the home folder is missing and the project has the kit as a zip ("Job Hunt Kit.zip", or the "Job-Applying-Bot" zip downloaded from GitHub), unzip it, take the "job-hunt" folder out, name it "Job Hunt" and use that. Ignore the rest of the download (docs, examples and tests).
 
 My facts are in "My Files": the Master Skills List (the source of truth), "Job Hunt Context.md", "Standard Answers.md", "Checker Rules.json" and my base resumes and cover letters. Never invent or stretch facts beyond "Kit/Rules/Writing Rules.md". Never write anything on my never-mention list. Anything you can't find goes on my Waiting On You list, and you keep going.
 
@@ -19,3 +19,5 @@ Standing threads: never make new threads. Every request goes to its standing thr
 ```
 
 Then start a chat and say **set me up**.
+
+The brackets are the only parts you might change: the cover letter word limit, and "without showing me a preview" (delete those words if you'd rather see each application before it's sent). You can also change these later by just telling the Kit and Setup agent.

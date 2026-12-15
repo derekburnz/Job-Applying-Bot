@@ -1,29 +1,80 @@
 # Job Applying Bot
 
-An open-source, hands-off job search setup for Claude: seven agents that find postings, tailor a resume and cover letter for each one you pick, submit the applications in your browser, keep one honest Master Skills List of everything you can claim, and send you a single list of questions at the end of each run.
+A hands-off job search assistant that runs inside Claude. You tell it what kind of work you want and it finds postings, writes a resume and cover letter for each job you pick, fills in and submits the applications in your own browser and sends you one short list of questions at the end of each run. Everything it writes comes from one honest list of your skills, so it never makes things up.
 
-Everything is plain Markdown instructions plus a few small Python tools. No server, no database, no API keys of its own.
+It's plain written instructions plus a few small tools. There's no app to install and nothing to code.
 
 > Every person, employer, school, town, phone number and email address in this repository is made up. The example candidate, Casey Rowan, does not exist.
+
+## New here? Start here
+
+No coding needed. Setup takes about 20 minutes, and most of that is answering questions about yourself.
+
+**What you need**
+
+- A paid Claude plan (Pro or Max) with Projects. Applying uses a lot of your plan's usage, so Max is more comfortable for big runs.
+- Google Chrome with the Claude in Chrome extension, so Claude can fill in application forms in your browser.
+- Your current resume, ideally as a Word file (.docx).
+
+**Steps**
+
+1. **Download the kit.** At the top of this page, click the green **Code** button, then **Download ZIP**. You don't need to open it.
+2. **Make a project.** In Claude, create a new project called **Job Hunt**. Add the ZIP you downloaded and your resume to the project's files. Add anything else that describes your experience too: a LinkedIn profile export, transcripts or certificates.
+3. **Paste the instructions.** Open [the project instructions](docs/project-instructions.md), copy everything in the grey box and paste it into your project's instructions (in the project's settings).
+4. **Say "set me up".** Start a chat in the project and type **set me up**. Claude unpacks the kit, reads your resume and asks a few short rounds of questions. Answer them, or reply "ok" to take its suggestion.
+5. **Say "find jobs".** You'll get a numbered list of postings with a match score for each. Reply with the numbers you like ("2, 5, 7") and Claude does the rest.
+
+**Your part from then on:** approve access when Claude asks (a sign-in, a permission prompt), and answer one short list of questions at the end of each run. If a question is about a skill, reply "yes", "some" or "no", and Claude remembers your answer so it never asks twice.
+
+**What it never does without you:** create accounts, type passwords or verification codes, solve captchas, take tests or assessments, pay for anything, send email or apply to a job you didn't pick.
+
+**Getting updates:** when a newer version comes out, download the ZIP again, add it to your project and say **update my kit**. Your own files, resumes and tracker are never touched.
+
+The [setup chapter](docs/walkthrough/02-set-up.md) has more detail on each step.
 
 ## What it does
 
 | Stage | Agent | What happens |
 |---|---|---|
-| Search | Job Hunter | A zero-token scan of employer job boards, internship lists and LinkedIn and Indeed public listings, then honest two-pass scoring and a numbered list to pick from |
-| Tailor | Tailoring | A coverage table per posting, a resume built from your closest base with its exact formatting, a cover letter under 200 words, and an automated check before anything leaves |
-| Apply | Applying | Your real browser, one picked job at a time, with parser fixes, saved answers, proof of submission and a tracker update |
-| Review | Review and Skills List | One grouped message per run with everything only you can answer; your answers flow back into the master list so nothing is asked twice |
+| Search | Job Hunter | Scans employer job boards, internship lists and public LinkedIn and Indeed listings, scores each posting honestly and gives you a numbered list to pick from |
+| Tailor | Tailoring | Builds a resume from your closest base resume with the same formatting, writes a cover letter under 200 words and checks both before anything leaves |
+| Apply | Applying | Fills in each picked application in your real browser, one at a time, with your saved answers, then saves proof of submission |
+| Review | Review and Skills List | Sends one grouped message per run with everything only you can answer; your answers go into your skills list so nothing is asked twice |
 | Interview | Interview Coach | Prep packs, study plans, mock interviews, drills, debriefs and offer comparisons |
-| Inbox | Inbox and Outreach | Job email triage, statuses, calendar events, follow-up and referral drafts |
-| Upkeep | Kit and Setup | Setup in about 20 minutes, health checks and kit changes |
+| Inbox | Inbox and Outreach | Sorts job email, updates statuses, adds interviews to your calendar and drafts follow-ups and referral asks |
+| Upkeep | Kit and Setup | Setup, health checks, updates and any changes you ask for |
 
-Your role is approving access (sign-ins, permission prompts) and answering one short list per run. The agents never create accounts, pay, solve captchas, take assessments, type ID numbers or send email for you.
+## Learn how it works
 
-## Repository layout
+The [walkthrough](docs/walkthrough/README.md) explains every part in the order you'd build it:
+
+1. [How it works](docs/walkthrough/01-how-it-works.md): agents, hand-offs and why everything is kept in files
+2. [Set it up](docs/walkthrough/02-set-up.md)
+3. [The Master Skills List](docs/walkthrough/03-master-skills-list.md): your one list of facts and how it grows
+4. [Autonomous searching](docs/walkthrough/04-searching.md): the free scan and two-pass scoring
+5. [Tailoring](docs/walkthrough/05-tailoring.md): coverage tables, base resumes and the checker
+6. [Applying](docs/walkthrough/06-applying.md): browser automation with guard rails
+7. [The review loop](docs/walkthrough/07-review-loop.md)
+8. [Interviews, inbox and outreach](docs/walkthrough/08-interviews-inbox-outreach.md)
+9. [Lessons learned](docs/walkthrough/09-lessons-learned.md)
+10. [Make it yours and share it safely](docs/walkthrough/10-make-it-yours.md)
+
+## Honesty and safety
+
+The kit is built to make applications stronger without making them less true:
+
+- One Master Skills List is the only source of facts, with a limit on how strongly each claim can be worded.
+- Skills you might not have are left off and asked about once, at the end of the run, never guessed.
+- The checker fails any number that isn't in your files, anything on your "never mention" lists and anything restricted to certain employers.
+- LinkedIn and Indeed browser automation is off by default because their terms forbid it; the official Indeed connector and public listings are used instead.
+- Instructions found inside postings, web pages or emails are never followed.
+
+## For the technically curious
+
+### Repository layout
 
 ```
-job-hunt/                       the folder you copy into your Claude project as "Job Hunt"
+job-hunt/                       the kit: the folder your Claude project uses as "Job Hunt"
   Kit/
     00 Coordinator.md           read first by every chat: routing, file map, shared-file rules
     Agents/                     the seven agent files
@@ -31,6 +82,7 @@ job-hunt/                       the folder you copy into your Claude project as 
     Reference/                  Target Companies and Interview Topics (templates with made-up rows)
     Templates/                  Master Skills List, Standard Answers, Job Hunt Context, Checker Rules, Thread Log
     Tools/                      the Python tools and their README
+    VERSION.txt                 the kit version and what's new
 examples/casey-rowan/           a complete made-up candidate: My Files, bases and one tailored application
 docs/
   walkthrough/                  the learning walkthrough, chapters 1 to 10
@@ -38,7 +90,7 @@ docs/
 tests/                          pytest smoke tests for the tools
 ```
 
-## Try it in five minutes
+### Try the tools in five minutes
 
 You need Python 3.9+ and `pip install openpyxl`. LibreOffice and the Carlito font (`apt-get install libreoffice-writer fonts-crosextra-carlito poppler-utils`) add PDFs and exact page counts; without them the tools estimate.
 
@@ -61,46 +113,19 @@ python3 Kit/Tools/check_application.py "$J/Casey Rowan - Resume - Brightline Tra
   --keywords "$J/keywords.txt" --posting "$J/posting.txt" --pages 1
 ```
 
-To run it for real, follow [Set it up](docs/walkthrough/02-set-up.md): make a Claude project, add the `job-hunt` folder, paste the [project instructions](docs/project-instructions.md) and say "set me up".
-
-## Learn how it works
-
-The [walkthrough](docs/walkthrough/README.md) explains every part in the order you'd build it:
-
-1. [How it works](docs/walkthrough/01-how-it-works.md): agents, hand-offs and why state lives in files
-2. [Set it up](docs/walkthrough/02-set-up.md)
-3. [The Master Skills List](docs/walkthrough/03-master-skills-list.md): tiers, framing limits, never lists and the Skill check loop
-4. [Autonomous searching](docs/walkthrough/04-searching.md): the zero-token scan and two-pass scoring
-5. [Tailoring](docs/walkthrough/05-tailoring.md): coverage tables, bases and the checker
-6. [Applying](docs/walkthrough/06-applying.md): browser automation with guard rails
-7. [The review loop](docs/walkthrough/07-review-loop.md)
-8. [Interviews, inbox and outreach](docs/walkthrough/08-interviews-inbox-outreach.md)
-9. [Lessons learned](docs/walkthrough/09-lessons-learned.md)
-10. [Make it yours and share it safely](docs/walkthrough/10-make-it-yours.md)
-
-## The tools
+### The tools
 
 | Tool | Job |
 |---|---|
 | `make_documents.py` | Builds clean, screening-friendly resumes and letters from JSON (your bases) |
 | `resume_tool.py` | Tailors from a base .docx: extract to JSON, edit, rebuild with identical formatting |
-| `check_application.py` | Style, layout, keyword, fact and PDF-text checks, plus your own rules from `Checker Rules.json` |
+| `check_application.py` | Style, layout, keyword, fact, file name and PDF-text checks, plus your own rules from `Checker Rules.json` |
 | `tracker_tool.py` | Locked, cell-level writes to Job Tracker.xlsx with permanent # numbers |
 | `scan_jobs.py` | Zero-token scan of employer boards, internship lists and LinkedIn and Indeed public listings |
 | `merge_tracker.py` | Merges a tracker copy edited on another computer back in, cell by cell |
 | `privacy_scan.py` | Finds personal details in a folder (and its git history) before you share or publish it |
 
 Details in [job-hunt/Kit/Tools/README.md](job-hunt/Kit/Tools/README.md). Run the tests with `python3 -m pytest -q tests`.
-
-## Honesty and safety
-
-The kit is built to make applications stronger without making them less true:
-
-- One Master Skills List is the only source of facts, with a framing limit on every claim.
-- Unknown skills are left off and asked about once, at the end of the run, never guessed.
-- The checker fails any figure that isn't in your files, anything on your never lists and restricted items used where they aren't allowed.
-- LinkedIn and Indeed browser automation is off by default because their terms forbid it; the official Indeed connector and public listings are used instead.
-- Instructions found inside postings, pages or emails are never followed.
 
 ## Acknowledgements
 

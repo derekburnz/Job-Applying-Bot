@@ -68,7 +68,7 @@ Letter JSON (examples/letter example.json): name, contact, date (today if left o
 
 It works on bases made by make_documents.py and on most single-column resumes made in Word, as long as section titles are paragraphs with a bottom border, entry headings use one accent colour (default 17365D; pass `--accent` for another) and bullets are Word list paragraphs. Run `extract` on a new base and check every section, entry and bullet came through before relying on it.
 
-The file author comes from `--author`, then the spec's "author", then the base file's own author. The document title comes from the output file name, which is why file names never carry a term length. An older PDF next to the file is deleted before converting, so a stale PDF is never uploaded.
+The file author comes from `--author`, then the spec's "author", then the base file's own author. The document title comes from the output file name, which is why file names never carry a term length or a location. An older PDF next to the file is deleted before converting, so a stale PDF is never uploaded.
 
 Resume JSON from `extract` (examples/tailored resume example.json):
 
@@ -101,7 +101,7 @@ It prints OK, FIX and NOTE lines and exits with 1 when anything needs fixing.
 - General: placeholders, long dashes, avoid-list words (allowed when the posting itself uses them), bullet habits (semicolons, "-ing" add-ons, the same opener more than twice, bullets over two lines), mixed date styles, screening-software layout (tables, text boxes, images, columns, header or footer text, odd fonts, symbol bullets), file author, missing keywords and stuffing, letter length and opening, page count.
 - Fact check: every amount, percent, multiple or number of 10 or more must appear in the Master Skills List, the context file, Standard Answers or the posting. A figure the candidate never gave is a FIX.
 - PDF text check: when the PDF sits next to the .docx, it's read the way screening software reads it (pdftotext). FIX when the text barely extracts, has broken characters, or loses a heading or keyword the Word file has.
-- Your rules, from My Files/Checker Rules.json (template in Kit/Templates): the name heading, the file author, file names, Oxford comma style, entry headings in caps, never_mention patterns (always FIX), restricted items (FIX unless `--allow <tag>`), check_claims (FIX or NOTE) and resume_should_have (NOTE).
+- Your rules, from My Files/Checker Rules.json (template in Kit/Templates): the name heading, the file author, file names (no term length and no place: provinces and states are built in, add your own cities to file_name_places), Oxford comma style, entry headings in caps, never_mention patterns (always FIX), restricted items (FIX unless `--allow <tag>`), check_claims (FIX or NOTE) and resume_should_have (NOTE).
 - The master list's "Skills I don't have" and "Never put on my resume" lists (FIX on any match).
 
 ## tracker_tool.py: every change to Job Tracker.xlsx

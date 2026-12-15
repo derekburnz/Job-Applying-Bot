@@ -111,6 +111,22 @@ def test_checker_allow_tag_permits_restricted_item(home, tmp_path):
     assert "--allow healthcare" not in res.stdout, res.stdout
 
 
+@pytest.mark.parametrize("name, place", [
+    ("Casey Rowan - Resume - Brightline Transit Labs Quebec.docx", "quebec"),
+    ("Casey Rowan - Resume - Brightline Transit Labs Riverton.docx", "riverton"),
+])
+def test_checker_flags_places_in_file_names(home, tmp_path, name, place):
+    out = build_variant(home, tmp_path, lambda s: None, name=name)
+    res = run(home, tool("check_application.py"), out, check=False)
+    assert f'place in it ("{place}")' in res.stdout, res.stdout
+
+
+def test_checker_leaves_clean_file_names_alone(home, tmp_path):
+    out = build_variant(home, tmp_path, lambda s: None, name="Casey Rowan - Resume - Brightline Transit Labs Backend.docx")
+    res = run(home, tool("check_application.py"), out, check=False)
+    assert "place in it" not in res.stdout, res.stdout
+
+
 def test_tracker_round_trip(home):
     run(home, tool("tracker_tool.py"), "create")
     assert run(home, tool("tracker_tool.py"), "add-job", "--set", "Company=Brightline Transit Labs",

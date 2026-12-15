@@ -7,7 +7,7 @@ About 20 minutes, most of it answering questions.
 - A paid Claude plan (Pro or Max) with Projects. Long apply runs use a lot of usage, so a higher tier helps.
 - This repository as a ZIP: click the green **Code** button at the top of the repository page, then **Download ZIP**. No git or coding needed.
 - Your current resume, ideally as a Word file (.docx).
-- Optional but recommended: the Claude in Chrome extension (applying and sites that block the cloud), a computer you can link to the project or run Remote Control on (file uploads), and the Gmail, Google Calendar, Google Drive and Indeed connectors.
+- Optional but recommended: the Claude in Chrome extension (applying and sites that block the cloud), a computer you can link to the project or run Remote Control on (file uploads), and the Google Drive and Indeed connectors.
 
 ## Step 1: Make the project and add the kit
 
@@ -21,7 +21,6 @@ Open the project's settings and paste the block from [docs/project-instructions.
 
 ## Step 3: Connect what you'll use
 
-- **Gmail and Google Calendar:** for Inbox and Outreach (job email, interview events). Drafts only; nothing is sent without you.
 - **Google Drive:** a handy place to stage files for another computer.
 - **Indeed connector:** Indeed's official search tool for Claude. Fine to use for searching; it returns full posting text.
 - **Claude in Chrome:** lets a thread drive your real browser for applications.
@@ -29,9 +28,9 @@ Open the project's settings and paste the block from [docs/project-instructions.
 
 ## Step 4: Say "set me up"
 
-In a new chat (or the Kit and Setup standing thread), say **set me up**. The Kit and Setup agent (`Kit/Agents/7 Kit and Setup.md`):
+In a new chat (or the Kit and Setup standing thread), say **set me up**. The Kit and Setup agent (`Kit/Agents/5 Kit and Setup.md`):
 
-1. Creates My Files, Applications, Interview Prep and Reports, copies the templates and creates the tracker with `tracker_tool.py create`.
+1. Creates My Files, Applications, Role Resumes and Reports, copies the templates and creates the tracker with `tracker_tool.py create`.
 2. Tests the tools: Python, openpyxl, LibreOffice and the Carlito font for PDFs, Node and git for the employer scan.
 3. Checks the browser and connectors.
 4. Reads your documents and drafts your Master Skills List, then asks a few short batches of questions: what's confidential at each job, which claims are stronger than the real work, which skills are actually strong, what you never want written.
@@ -47,7 +46,7 @@ When a newer version comes out, download the ZIP again, add it to the project an
 
 ## Step 5: Standing threads (optional, recommended)
 
-If you want one thread per agent, ask for them at the end of setup. Each gets the exact title from the Coordinator's table (Job Hunter Agent, Tailoring Agent, Applying Agent, Review and Skills List Agent, Interview Coach Agent, Inbox and Outreach Agent, Kit and Setup Agent), and the Coordinator fills in their ids. From then on, nothing makes new threads: every request goes to its standing thread, and a thread that stops accepting messages gets one replacement with the same title.
+If you want one thread per agent, ask for them at the end of setup. Each gets the exact title from the Coordinator's table (Job Hunter Agent, Tailoring Agent, Applying Agent, Review and Skills List Agent, Kit and Setup Agent), and the Coordinator fills in their ids. From then on, nothing makes new threads: every request goes to its standing thread, and a thread that stops accepting messages gets one replacement with the same title.
 
 ## Try it without a project
 

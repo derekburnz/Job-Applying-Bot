@@ -116,11 +116,11 @@ Every write goes through this tool. It takes a lock, reloads the file, changes o
 | `update-job 12 --set "Status=Applied" --set "Applied Date=2026-03-09"` | Changes cells on job 12 |
 | `add-item --set "What's Needed=..." --set "Type=Question" --set "Job #=12"` | Adds a Waiting On You item. An identical open item reuses its # and adds the job to it |
 | `update-item 3 --set "Done=Yes"` | Changes cells on item 3 |
-| `add-row "Interviews" --set ...` | Adds a row to Interviews, Portal Accounts or Contacts |
+| `add-row "Portal Accounts" --set ...` | Adds a row to Portal Accounts |
 | `update-row "Portal Accounts" --match "Company or Site=..." --set "Account Created=Yes"` | Changes the first matching row |
 | `find Jobs --where "Status=Tailored" [--not "Done=Yes"]` | Prints matching rows as JSON (any sheet) |
 | `get-job 12` | Prints one job as JSON |
-| `set-cell "How To Use" B14 "2026-03-09 18:10"` | Sets one cell (B14 is "Last inbox check", B13 is "Applied before this tracker") |
+| `set-cell "How To Use" B13 "12"` | Sets one cell (B13 is "Applied before this tracker") |
 | `count` | How many applied, interviews and offers, then every applied job |
 
 Column names must match the sheet's header row exactly. The tool lists the valid names if one is wrong.
@@ -131,9 +131,9 @@ Reads three free feeds with no AI calls, filters them to your levels, role focus
 
 | Feed | What it reads | Needs |
 |---|---|---|
-| employers | Each Target Companies employer's own job board, through the career-ops portal scanner (github.com/career-ops-hq/career-ops, MIT, pinned to a release) | git and Node 22.13+ |
-| simplify | Community internship lists in the SimplifyJobs JSON format | Python only |
-| jobspy | LinkedIn and Indeed public listings near your city through JobSpy (MIT). No login, nothing in your browser | Python only (installs JobSpy in its own virtualenv) |
+| employers | Each Target Companies employer's own job board, through the career-ops portal scanner (github.com/career-ops-hq/career-ops, MIT). scan_jobs.py clones the release pinned in `career_ops.version` (1.38.0), installs it with npm and runs its scan.mjs | git, npm and Node 22.13+ |
+| simplify | Community internship lists in the SimplifyJobs listings.json format (github.com/SimplifyJobs/Summer2027-Internships by default, in `simplify.lists`) | Python only |
+| jobspy | LinkedIn and Indeed public listings near your city through JobSpy (github.com/speedyapply/JobSpy, MIT). scan_jobs.py installs the version pinned in `jobspy.version` (1.4.1) in its own virtualenv. No login, nothing in your browser | Python only |
 
 | Command | What it does |
 |---|---|
@@ -169,4 +169,6 @@ It reads text files and the text and author fields inside .docx, .xlsx and .pptx
 
 ## Tests
 
-From the repository root: `python3 -m pytest -q tests`. The tests build the example person's documents, tailor and check them, exercise the tracker and run the privacy scan on the repository.
+From the repository root: `python3 -m pytest -q tests`. The tests build the example person's documents, tailor and check them, exercise the tracker, read a SimplifyJobs-format list offline and run the privacy scan on the repository.
+
+`JOB_HUNT_LIVE=1 python3 -m pytest -q tests/test_live_scan.py` runs a real scan (about a minute, network needed): it installs career-ops and JobSpy into a temporary cache, reads two public Greenhouse boards, the SimplifyJobs list and LinkedIn and Indeed, and fails if any feed comes back empty or with a FIX line.

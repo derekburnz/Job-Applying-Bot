@@ -1,4 +1,4 @@
-# 10. Make it yours and share it safely
+# 9. Make it yours and share it safely
 
 ## Adapting the kit
 
@@ -11,10 +11,9 @@ The kit ships tuned for early-career tech roles, but almost everything that's fi
 | Which employers it reads | Kit/Reference/Target Companies.md |
 | Which base fits which posting | Kit/Rules/Writing Rules.md, section 6 |
 | Your writing style and banned words | Writing Rules section 7 and My Files/Checker Rules.json |
-| Interview drill topics | Kit/Reference/Interview Topics.md |
 | Your hard limits | My Files/Checker Rules.json (`never_mention`, `restricted`, `check_claims`) |
 
-For a non-technical field, swap the interview topics, rewrite the base resumes in make_documents.py JSON and drop the internship feed from the scan.
+For a non-technical field, rewrite the base resumes in make_documents.py JSON and drop the internship feed from the scan.
 
 ## Sharing a copy with a friend
 

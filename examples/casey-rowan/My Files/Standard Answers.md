@@ -21,8 +21,6 @@ My answers to questions job applications often ask, what I'm looking for and my 
 - Co-op or term length multi-selects: not used (I'm looking for permanent roles)
 - Let Claude use LinkedIn and Indeed in my browser (searching while signed in, and Easy Apply): No
 - Indeed connector (Indeed's own search tool): Yes, for searching
-- Gmail: read job-related email to update the tracker: Yes. Drafts only, never send
-- Google Calendar: add interviews, assessment deadlines and study sessions: Yes
 
 ## Job search targets
 

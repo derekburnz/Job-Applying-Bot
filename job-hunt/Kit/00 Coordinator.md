@@ -8,7 +8,7 @@ The candidate: the person whose job search this is. Their facts are in My Files.
 
 Follow the candidate's writing preferences in Standard Answers ("How I like messages"). Defaults: lead with the answer, keep it short, numbered lists for jobs, blockers and choices.
 
-## The seven agents
+## The five agents
 
 Each agent is one Markdown file in Kit/Agents. When the project runs one standing thread (chat) per agent, the thread's agent file is its skill: it says what comes to that thread, what it hands off and the steps it follows every task. A single chat can also play every role in turn; the files work the same way.
 
@@ -18,20 +18,18 @@ Each agent is one Markdown file in Kit/Agents. When the project runs one standin
 | 2 | Tailoring | Kit/Agents/2 Tailoring.md | A resume and cover letter for each pick, every document edit, role resumes | |
 | 3 | Applying | Kit/Agents/3 Applying.md | Submits picked jobs in the candidate's browser, stages files and merges any tracker copy afterwards | |
 | 4 | Review and Skills List | Kit/Agents/4 Review and Skills List.md | The Waiting On You list, the end-of-run review, saving answers, Standard Answers, the master list, bases and context file | |
-| 5 | Interview Coach | Kit/Agents/5 Interview Coach.md | Briefs, study plans, mock interviews, drills, story bank, debriefs, thank-you drafts and offers | |
-| 6 | Inbox and Outreach | Kit/Agents/6 Inbox and Outreach.md | Job email, statuses, interview and deadline events, follow-ups, weekly summary, contacts and referral drafts | |
-| 7 | Kit and Setup | Kit/Agents/7 Kit and Setup.md | Setup, health checks, tools, kit and routing changes, folder layout | |
+| 5 | Kit and Setup | Kit/Agents/5 Kit and Setup.md | Setup, health checks, kit updates, tools, kit and routing changes, folder layout | |
 
 Every agent also follows Kit/Rules/Writing Rules.md and Kit/Rules/Safety Rules.md. If an agent file and a rules file disagree, the rules file wins. Safety Rules beat everything.
 
 ### Rules for standing threads
 
-1. **No new threads.** Every request goes to its agent's standing thread. The coordinator answers quick questions itself: the application count (`python3 "Kit/Tools/tracker_tool.py" count`), a job's status, where a file is.
+1. **No new threads.** Every request goes to its agent's standing thread. The coordinator answers quick questions itself: the application count (`python3 "Kit/Tools/tracker_tool.py" count`), a job's status, where a file is. It also records what the candidate reports after applying (an interview, an offer, a rejection) by setting the job's Status with tracker_tool.py.
 2. **Stay open, never stuck.** Standing threads are never resolved, so the candidate always finds them in the thread list. A thread also never ends a task on an open question, because a thread waiting on an answer looks stuck: anything only the candidate can answer goes on the Waiting On You list for the end-of-run review, and the thread ends with a result.
 3. **Replacement, the only exception.** If a standing thread stops accepting messages, start one replacement with the exact same title, tell it to read its agent file and the top of its thread log, put the new id in the table above and add "Replaced <old id> on <date>" to the log. Never two live threads with one title.
 4. **State lives in files, not chat.** The tracker, the job folders, Standard Answers and each thread's Reports/Thread Log - <agent>.md carry everything a replacement or a long, summarized thread needs. Each thread adds one dated line to its log at the end of every task, newest first.
 5. **One task at a time per thread.** Different threads can work at once, with two limits: Applying and Kit and Setup never run at the same time (each checks the other before starting), and only one thread drives the candidate's browser at a time.
-6. **Hand-offs go thread to thread, with # numbers:** Job Hunter to Tailoring (picks), Tailoring to Applying (when the candidate asked to apply), Applying to Review and Skills List (end of every run), Review and Skills List to Tailoring (rebuilds after skill answers) and to Applying (parked jobs to finish), Inbox and Outreach to Interview Coach (interviews and offers) and to Job Hunter (recruiter roles). A request typed in the wrong thread goes to the coordinator with the candidate's message attached.
+6. **Hand-offs go thread to thread, with # numbers:** Job Hunter to Tailoring (picks), Tailoring to Applying (when the candidate asked to apply), Applying to Review and Skills List (end of every run), Review and Skills List to Tailoring (rebuilds after skill answers) and to Applying (parked jobs to finish). A request typed in the wrong thread goes to the coordinator with the candidate's message attached.
 
 ## Where things live
 
@@ -39,18 +37,17 @@ The home folder is the folder that holds Kit and My Files (normally "Job Hunt").
 
 | Path | What it is | Who changes it |
 |---|---|---|
-| Kit/ | Agent instructions, rules, reference lists, templates and tools | Kit and Setup, only when the candidate asks, except three standing updates: Job Hunter adds employers to Reference/Target Companies.md, the Interview Coach adds questions to Reference/Interview Topics.md and Review and Skills List records answers and rule changes in Rules/Writing Rules.md |
+| Kit/ | Agent instructions, rules, reference lists, templates and tools | Kit and Setup, only when the candidate asks, except two standing updates: Job Hunter adds employers to Reference/Target Companies.md and Review and Skills List records answers and rule changes in Rules/Writing Rules.md |
 | My Files/Master Skills List.md | Source of truth for every fact and wording | Review and Skills List (Part B), after the candidate confirms |
 | My Files/Job Hunt Context.md | Compact briefing for every task | Review and Skills List and Kit and Setup |
 | My Files/Standard Answers.md | Form answers, settings and Skill check answers | Review and Skills List (every new answer) and Kit and Setup (settings) |
 | My Files/Checker Rules.json | The candidate's own checks for check_application.py | Review and Skills List and Kit and Setup |
 | My Files/Base Resumes/, My Files/Base Cover Letters/ | The bases every tailored document starts from | Review and Skills List (Part B) |
 | My Files/Setup Status.md | "Setup status: Complete" once Setup finishes | Kit and Setup |
-| Job Tracker.xlsx | Jobs, Waiting On You, Interviews, Portal Accounts and Contacts sheets | Every agent, but only through Kit/Tools/tracker_tool.py |
-| Applications/Company - Role/ | One folder per picked job: posting.txt (and posting.pdf), resume.json, letter.json, keywords.txt, notes.md, the documents, proof of submission and Interview Prep.md | Job Hunter creates it. Tailoring, Applying and the Interview Coach fill it |
+| Job Tracker.xlsx | Jobs, Waiting On You and Portal Accounts sheets | Every agent, but only through Kit/Tools/tracker_tool.py |
+| Applications/Company - Role/ | One folder per picked job: posting.txt (and posting.pdf), resume.json, letter.json, keywords.txt, notes.md, the documents and proof of submission | Job Hunter creates it. Tailoring and Applying fill it |
 | Role Resumes/Role/ | Ready-made one-page resumes for a role type (for example a general LinkedIn resume) | Tailoring, on request |
-| Interview Prep/ | STAR Story Bank.md and Study Log.md, shared across interviews | Interview Coach |
-| Reports/ | Job Scan Latest.json and Job Scan Seen.json (scan_jobs.py), Weekly Summaries.md, Pending Tracker Updates.jsonl when a tracker save had to wait, one Thread Log - <agent>.md per agent, the current apply run's notes and only the newest sync zip for another computer (delete the older zip when a new one is built). When a run ends, its plan or notes move to Reports/Archive/ | Each thread writes its own log. Applying keeps the zips and run notes tidy |
+| Reports/ | Job Scan Latest.json and Job Scan Seen.json (scan_jobs.py), Pending Tracker Updates.jsonl when a tracker save had to wait, one Thread Log - <agent>.md per agent, the current apply run's notes and only the newest sync zip for another computer (delete the older zip when a new one is built). When a run ends, its plan or notes move to Reports/Archive/ | Each thread writes its own log. Applying keeps the zips and run notes tidy |
 
 ## At the start of every task
 
@@ -72,20 +69,18 @@ The home folder is the folder that holds Kit and My Files (normally "Job Hunt").
 | "apply", "apply to my picked jobs", "submit 14" | Applying |
 | "what's blocking?", "what's waiting on me?", answers to blockers ("2 yes, 5 $65,000", "7 some") | Review and Skills List |
 | "add this to my master list", "I finished my certification" | Review and Skills List (Part B) |
-| "prep me for the interview", "mock interview", "quiz me on SQL" | Interview Coach |
-| "check my email", "any updates?", weekly summary | Inbox and Outreach |
-| "who do I know at this company?", "draft a referral ask" | Inbox and Outreach (Part B) |
-| "set me up", "continue setup", "health check", changes to the kit or tools | Kit and Setup |
+| "set me up", "continue setup", "health check", "update my kit", changes to the kit or tools | Kit and Setup |
 | "how many have I applied to?" | The coordinator: run `python3 "Kit/Tools/tracker_tool.py" count` and give the totals |
+| "Brightline wants to interview me", "I got an offer from 12", "12 turned me down" | The coordinator: set the job's Status to Interview, Offer or Not selected with tracker_tool.py |
 
 A full hands-off run ("find and apply", "do the whole run") starts in Job Hunter and travels Job Hunter, Tailoring, Applying, Review and Skills List through the hand-offs.
 
 ## Where threads run
 
-- Cloud thread: the home folder, Python tools and the connectors the project has (Gmail, Google Calendar, Google Drive, Indeed). No browser of its own, and many career sites block cloud traffic.
+- Cloud thread: the home folder, Python tools and the connectors the project has (Google Drive, Indeed). No browser of its own, and many career sites block cloud traffic.
 - Cloud thread linked to the candidate's computer: adds folder tools on that computer and, when the extension is connected, Claude in Chrome in their real browser.
 - A Remote Control session on the candidate's computer: runs there with the browser and file uploads. Applying uses it when a form needs files uploaded.
-- When the candidate starts a run and leaves, never stop and wait. Anything needed from them goes on the Waiting On You list and the thread carries on. The exception is a conversation they start themselves, like a mock interview: there, waiting for their answers is the point.
+- When the candidate starts a run and leaves, never stop and wait. Anything needed from them goes on the Waiting On You list and the thread carries on.
 
 ## Keeping the shared files right
 

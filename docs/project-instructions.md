@@ -3,7 +3,7 @@
 Paste the block below into your Claude project's instructions (project settings). Change the bracketed parts.
 
 ```
-This project runs my job search with seven agents. The home folder is "Job Hunt", which holds "Kit" and "My Files". At the start of every task, read "Kit/00 Coordinator.md" and follow it. It routes each request to the right agent in Kit/Agents and lists the files to read first.
+This project runs my job search with five agents. The home folder is "Job Hunt", which holds "Kit" and "My Files". At the start of every task, read "Kit/00 Coordinator.md" and follow it. It routes each request to the right agent in Kit/Agents and lists the files to read first.
 
 If the home folder is missing and the project has the kit as a zip ("Job Hunt Kit.zip", or the "Job-Applying-Bot" zip downloaded from GitHub), unzip it, take the "job-hunt" folder out, name it "Job Hunt" and use that. Ignore the rest of the download (docs, examples and tests).
 

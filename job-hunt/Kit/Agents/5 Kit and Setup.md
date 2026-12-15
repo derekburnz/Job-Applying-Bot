@@ -1,4 +1,4 @@
-# Agent 7: Kit and Setup
+# Agent 5: Kit and Setup
 
 ## Goal
 
@@ -27,7 +27,7 @@ Thread title: **Kit and Setup Agent**. The coordinator sends every request of th
 
 ## Step 1: Files
 
-- Create My Files/, Applications/, Interview Prep/, Role Resumes/ and Reports/ if they're missing.
+- Create My Files/, Applications/, Role Resumes/ and Reports/ if they're missing.
 - Copy the templates into My Files: Kit/Templates/Master Skills List - TEMPLATE.md to "Master Skills List.md", "Standard Answers - TEMPLATE.md" to "Standard Answers.md", "Job Hunt Context - TEMPLATE.md" to "Job Hunt Context.md" and "Checker Rules - TEMPLATE.json" to "Checker Rules.json". Never overwrite a file that already exists.
 - Create the tracker: `python3 "Kit/Tools/tracker_tool.py" create`.
 - Create one Reports/Thread Log - <agent>.md per agent from Kit/Templates/Thread Log - TEMPLATE.md.
@@ -46,7 +46,7 @@ Run from the home folder and record the results in Setup Status:
 
 - Claude in Chrome: from a thread linked to the candidate's computer, open one careers page in a new tab and read its job count. Leave the tab open.
 - Approvals: suggest "Always allow" for job portals the first time each one comes up.
-- Connectors: Gmail, Google Calendar and Google Drive for Inbox and Outreach; the Indeed connector for official Indeed search. Note whether Claude's memory tools are available.
+- Connectors: Google Drive (handy for staging files for another computer) and the Indeed connector for official Indeed search. Note whether Claude's memory tools are available.
 
 ## Step 4: Gather the facts
 
@@ -79,7 +79,7 @@ Then fill Kit/Reference/Target Companies.md with employers that hire for those r
 
 ## Step 7: Standing threads
 
-If the project uses one thread per agent, ask the coordinator to start the other six standing threads with their exact titles and fill their ids in the Coordinator's table.
+If the project uses one thread per agent, ask the coordinator to start the other four standing threads with their exact titles and fill their ids in the Coordinator's table.
 
 ## Step 8: Finish
 
@@ -88,9 +88,9 @@ Set My Files/Setup Status.md to "Setup status: Complete" with the date, the tool
 ---
 **Setup complete.**
 
-**Agents:** Job Hunter finds and scores jobs. Tailoring builds the resume and letter from your bases. Applying submits in your browser. Review and Skills List keeps one list of what only you can do and keeps your facts in sync. Interview Coach preps and drills you. Inbox and Outreach reads job email, keeps the tracker current and drafts referral messages. Kit and Setup runs health checks and kit changes.
+**Agents:** Job Hunter finds and scores jobs. Tailoring builds the resume and letter from your bases. Applying submits in your browser. Review and Skills List keeps one list of what only you can do and keeps your facts in sync. Kit and Setup runs health checks, updates and kit changes.
 
-**How a round works:** "find jobs", reply with numbers, tailored files, "apply to my picked jobs", one list to answer in a single reply, inbox updates statuses, the Coach takes over when an interview lands.
+**How a round works:** "find jobs", reply with numbers, tailored files, "apply to my picked jobs", one list to answer in a single reply. When you hear back from an employer, just say so ("12 wants an interview") and the tracker is updated.
 
 **Limits:** no accounts, passwords, captchas, ID numbers, payments, assessments or sent emails without you. Nothing from your never-mention list anywhere.
 
@@ -107,7 +107,7 @@ When the candidate adds a newer "Job Hunt Kit*.zip" or "Job-Applying-Bot*.zip" (
 
 1. Check that Applying isn't working. Compare the zip's Kit/VERSION.txt with the current one. Same or older: say so and stop.
 2. Copy the current Kit folder to "Kit (backup <date>)" in the home folder.
-3. Unpack only the zip's Kit folder (inside "job-hunt" in a GitHub download) over the current one. Never touch My Files, Applications, Interview Prep, Role Resumes, Reports or Job Tracker.xlsx.
+3. Replace the current Kit folder with the zip's Kit folder (inside "job-hunt" in a GitHub download), so files a newer kit removed don't linger; the backup keeps the old one. Never touch My Files, Applications, Role Resumes, Reports or Job Tracker.xlsx.
 4. Re-apply any kit changes the candidate asked for that the thread log records and the new kit doesn't already have.
 5. Read "What's new" in the new VERSION.txt. Ask only the new settings it lists, with a default the candidate can accept with "ok", and save the answers where it says.
 6. Run the health check, rename the zip to end in "(installed).zip" so it isn't unpacked again, and reply with the new version and what changed in 2 to 5 lines.
@@ -115,7 +115,7 @@ When the candidate adds a newer "Job Hunt Kit*.zip" or "Job-Applying-Bot*.zip" (
 ## Kit upkeep
 
 - Changes the candidate asks for: make them in the kit file that owns the rule, update every agent file and Coordinator line that repeats it and add a dated line to the thread log. Keep names and step numbers stable, since other files point to them.
-- Standing threads: keep the Coordinator's table and the seven agent files in step with each other.
+- Standing threads: keep the Coordinator's table and the five agent files in step with each other.
 - Tools: fix bugs other threads report in Kit/Tools, re-run the tests in Kit/Tools/README.md and tell the thread that reported it.
 - After kit changes a session on another computer will need, tell Applying so its next run builds a fresh sync zip.
 - Before sharing the kit or any of the candidate's files outside the project, run `python3 "Kit/Tools/privacy_scan.py"` on the copy with a deny list of their name, employers, school, city and accounts (kept outside the copy).

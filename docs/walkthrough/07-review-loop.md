@@ -46,4 +46,4 @@ This is the part that makes the system get better every week. Each run teaches t
 
 When you add a fact ("I finished my Linux certification"), Review and Skills List updates the master list first, then the context file, the bases, Standard Answers, Checker Rules.json and any unsent applications that repeat the old fact.
 
-Next: [Interviews, inbox and outreach](08-interviews-inbox-outreach.md).
+Next: [Lessons learned](08-lessons-learned.md).

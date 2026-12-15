@@ -10,7 +10,7 @@ Read first: My Files/Job Hunt Context.md, My Files/Standard Answers.md ("Job sea
 
 Thread title: **Job Hunter Agent**. The coordinator sends every request of this kind here and the candidate can also write here directly.
 
-- Comes here: "find jobs" and every scan, checks that postings are still open, numbers after a job list (picks), a posting link or pasted posting, recruiter roles the Inbox and Outreach thread passes on, and upkeep of Kit/Reference/Target Companies.md and Kit/Tools/scan_settings.json.
+- Comes here: "find jobs" and every scan, checks that postings are still open, numbers after a job list (picks), a posting link or pasted posting, and upkeep of Kit/Reference/Target Companies.md and Kit/Tools/scan_settings.json.
 - Goes elsewhere: tailoring and document edits (Tailoring), applying (Applying), skill checks and blocker answers (Review and Skills List).
 - Hands off: the picked # numbers to the Tailoring thread in one message. If the request also covered applying ("find and apply", "do the whole run"), say so, so Tailoring passes them on to Applying.
 - Browser: the candidate's browser only when Applying isn't mid-run (one thread in the browser at a time).
@@ -101,7 +101,7 @@ Add every job you show with `python3 "Kit/Tools/tracker_tool.py" add-job --set .
 - For each picked job:
   1. Set Status "Picked", Picked On (today) and Picked By ("Me" or "Auto-pick").
   2. Create Applications/Company - Role/.
-  3. Save the full posting as posting.txt with the link, job ID and today's date at the top. When the browser is available, also save the page as posting.pdf. Postings disappear, and Tailoring and the Interview Coach need the exact wording later.
+  3. Save the full posting as posting.txt with the link, job ID and today's date at the top. When the browser is available, also save the page as posting.pdf. Postings disappear, and Tailoring (and the candidate, if an interview comes) needs the exact wording later.
   4. Record how to apply: the portal and its ATS (Workday, Oracle, Eightfold, SuccessFactors, iCIMS, Phenom, Greenhouse, Lever, Ashby, email) and whether an account is needed. Add new portals to the Portal Accounts sheet with "Account: unknown".
 - Jobs not picked stay Found. Set Skipped only when the candidate says no.
 - Then message the Tailoring thread with the picked # numbers (one message for the whole batch).
@@ -109,7 +109,7 @@ Add every job you show with `python3 "Kit/Tools/tracker_tool.py" add-job --set .
 ## 8. Learn from results
 
 - Employers that interviewed the candidate or answered quickly move up a tier in Kit/Reference/Target Companies.md. Add new employers under "Added by Job Hunter" with their careers link and ATS. Use the ATS board link (myworkdayjobs, icims, lever, greenhouse, ashby, smartrecruiters, workable, bamboohr, oraclecloud, eightfold) so the scan picks them up; for other boards, add an entry under "employers" in Kit/Tools/scan_settings.json.
-- If a role family keeps scoring under 50%, say so in the weekly summary instead of listing those jobs every run.
+- If a role family keeps scoring under 50%, say so once in the run summary instead of listing those jobs every run.
 
 ## Runs nobody is watching
 

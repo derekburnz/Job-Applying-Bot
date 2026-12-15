@@ -42,7 +42,7 @@ If you find it, use it (and save it to Standard Answers if it came from memory o
 - **#**: the next unused number. If the same question is already open, reuse its number and add this job to it, so one answer covers every job that asked.
 - **Date Added**, **Company**, **Job Title**, **Job #** (from the Jobs sheet)
 - **What's Needed**: the question word for word, or the task ("Create an account on Example Company's Workday site")
-- **Type**: Question, Skill check, Log in, Create account, Verify email, Captcha, Assessment, Upload, Approval, Review and Submit, Send email, Pick an interview time, Low match, Finish setup or Other
+- **Type**: Question, Skill check, Log in, Create account, Verify email, Captcha, Assessment, Upload, Approval, Review and Submit, Send email, Low match, Finish setup or Other
 - **Checked**: the sources you checked
 - **Link** to the exact page, and **Deadline** if known
 - Leave Your Answer, Saved to Standard Answers and Done empty

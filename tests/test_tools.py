@@ -127,6 +127,33 @@ def test_checker_leaves_clean_file_names_alone(home, tmp_path):
     assert "place in it" not in res.stdout, res.stdout
 
 
+def test_scan_reads_a_simplify_style_list(home, tmp_path):
+    """The internship feed reads the SimplifyJobs listings.json format (offline, from a local copy)."""
+    now = int(__import__("time").time())
+    listings = [
+        {"company_name": "Brightline Transit Labs", "title": "Software Developer Intern", "locations": ["Riverton"],
+         "url": "https://example.com/jobs/1", "date_posted": now, "active": True, "is_visible": True,
+         "terms": ["Summer 2027"]},
+        {"company_name": "Far Away Co", "title": "Software Developer Intern", "locations": ["Far City One"],
+         "url": "https://example.com/jobs/2", "date_posted": now, "active": True, "is_visible": True,
+         "terms": ["Summer 2027"]},
+        {"company_name": "Closed Co", "title": "Software Developer Intern", "locations": ["Riverton"],
+         "url": "https://example.com/jobs/3", "date_posted": now, "active": False, "is_visible": True,
+         "terms": ["Summer 2027"]},
+    ]
+    data = tmp_path / "listings.json"
+    data.write_text(json.dumps(listings))
+    settings = home / "Kit" / "Tools" / "scan_settings.json"
+    s = json.loads(settings.read_text())
+    s["simplify"]["lists"] = [data.as_uri()]
+    settings.write_text(json.dumps(s))
+    (home / "Reports").mkdir(exist_ok=True)
+    run(home, tool("tracker_tool.py"), "create")
+    res = run(home, tool("scan_jobs.py"), "--feeds", "simplify", "--no-save")
+    assert "https://example.com/jobs/1" in res.stdout, res.stdout
+    assert "jobs/2" not in res.stdout and "jobs/3" not in res.stdout, res.stdout
+
+
 def test_tracker_round_trip(home):
     run(home, tool("tracker_tool.py"), "create")
     assert run(home, tool("tracker_tool.py"), "add-job", "--set", "Company=Brightline Transit Labs",

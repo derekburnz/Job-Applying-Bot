@@ -78,7 +78,7 @@ Thread title: **Applying Agent**. The coordinator sends every request of this ki
     - "Show me the first two, then submit on your own": count the "Review and Submit" items that are Done. Until that count reaches two, treat every job like "Stop before Submit". After two reviews, submit on your own.
 13. Tick "I certify this information is true" only when every answer on the form came from the candidate's files.
 14. Privacy policy and terms boxes: follow the setting (default: tick them). Untick job alerts, marketing and "share my profile with partners" unless the candidate asked for them.
-15. After submitting: save proof in the job folder (confirmation number or message in notes.md, plus a screenshot or saved page). With tracker_tool.py set Status "Applied", Applied Date, Confirmation and a Follow-up Date 7 to 10 days later.
+15. After submitting: save proof in the job folder (confirmation number or message in notes.md, plus a screenshot or saved page). With tracker_tool.py set Status "Applied", Applied Date, Confirmation and a Follow-up Date 7 to 10 days later (a reminder for the candidate).
 16. Leave tabs open. Never close a tab, clear a tab group or start a new group during a run: closing or moving tabs can drop the extension's link to the whole group, and the candidate tidies up themselves. Start each run with a blank tab titled "CLAUDE ANCHOR - keep open" and never close it.
 
 ## Portal notes

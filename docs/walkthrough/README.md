@@ -14,4 +14,4 @@ A learning path through the whole setup, in the order you'd build it. Each chapt
 | 8 | [Lessons learned](08-lessons-learned.md) | The rules that came from things going wrong |
 | 9 | [Make it yours and share it safely](09-make-it-yours.md) | Adapting the kit to another field and publishing without leaking personal details |
 
-If you only want to try the tools, skip to the "Try it in five minutes" section of the main [README](../../README.md).
+If you only want to try the tools, skip to "Try it without a project" in [Set it up](02-set-up.md#try-it-without-a-project).

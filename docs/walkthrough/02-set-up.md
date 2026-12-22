@@ -67,14 +67,25 @@ If you want one thread per agent, ask for them at the end of setup. Each gets th
 
 ## Try it without a project
 
-If you're comfortable with a terminal, you can run every tool locally against the example person first:
+If you're comfortable with a terminal, you can run every tool locally against the made-up example candidate first. You need Python 3.9+ and `pip install openpyxl`; LibreOffice and the Carlito font (`apt-get install libreoffice-writer fonts-crosextra-carlito poppler-utils`) add PDFs and exact page counts, and without them the tools estimate.
 
 ```
+# a scratch home folder with the kit and the made-up candidate
 cp -r job-hunt /tmp/try && cp -r examples/casey-rowan/* /tmp/try/ && cd /tmp/try
+
+# a tracker, a job and a blocker
 python3 Kit/Tools/tracker_tool.py create
-python3 Kit/Tools/check_application.py "Applications/Brightline Transit Labs - Junior Backend Developer/Casey Rowan - Resume - Brightline Transit Labs.docx" \
-  --keywords "Applications/Brightline Transit Labs - Junior Backend Developer/keywords.txt" \
-  --posting "Applications/Brightline Transit Labs - Junior Backend Developer/posting.txt" --pages 1
+python3 Kit/Tools/tracker_tool.py add-job --set "Company=Brightline Transit Labs" --set "Job Title=Junior Backend Developer"
+python3 Kit/Tools/tracker_tool.py add-item --set "What's Needed=Skill check: have you used Grafana?" --set "Type=Skill check" --set "Job #=1"
+
+# tailor from a base: extract, edit the JSON, build
+python3 Kit/Tools/resume_tool.py extract "My Files/Base Resumes/Base - Backend Developer.docx" -o /tmp/resume.json
+python3 Kit/Tools/resume_tool.py build "My Files/Base Resumes/Base - Backend Developer.docx" /tmp/resume.json "/tmp/Casey Rowan - Resume - Test.docx" --pdf --pages 1
+
+# check the example application the way the Tailoring agent does
+J="Applications/Brightline Transit Labs - Junior Backend Developer"
+python3 Kit/Tools/check_application.py "$J/Casey Rowan - Resume - Brightline Transit Labs.docx" \
+  --keywords "$J/keywords.txt" --posting "$J/posting.txt" --pages 1
 ```
 
 Next: [The Master Skills List](03-master-skills-list.md).
